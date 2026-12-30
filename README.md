@@ -1,67 +1,52 @@
-# tickwork docs (design lab: devtool-api-docs)
+# tickwork reference manual (design lab: devtool-api-docs)
 
-Documentation site for **tickwork**, a fictional scheduling and queue API.
-Design-lab build: one topic, four skins, real docs mechanics. All keys, jobs,
-incidents and the base URL are sample data; nothing calls a network.
+Documentation for **tickwork**, a fictional scheduling and queue API, set as a
+single numbered reference manual (Design Lab v2, one committed style — the v1
+skins are gone; v1 is preserved as the `v1` git tag). All keys, jobs, incidents
+and the base URL are sample data; nothing calls a network.
 
-## Pages
+## Chapters
 
-- `index.html` — docs home: one-request intro, how delivery works, endpoint index
-- `quickstart.html` — API key to delivered webhook in five steps
-- `reference.html` — auth, idempotency, pagination, rate limits, eight endpoints
-  with parameter tables and responses, error catalogue, mock request runner
-- `changelog.html` — releases v1.4.0 to v2.4.0, including the v1 to v2 migration
-- `status.html` — component uptime bars (90 days) and incident history
-- `404.html` — designed not-found page
+- `index.html` — Chapter 1, Introduction: cover, bibliographic table, contents
+  with dotted leaders, §1.1 first job, §1.3 endpoint ledger, §1.4 guarantees
+- `quickstart.html` — Chapter 2, a numbered procedure with "Result:" lines
+  and tick-off checkboxes
+- `reference.html` — Chapter 3, manual entries §3.1–§3.12 (synopsis, field
+  ledger, numbered listings, worked-example runner in §3.4, error ledger)
+- `changelog.html` — Chapter 4, revision record table + entries v1.4.0–v2.4.0
+- `status.html` — Chapter 5, service bulletins: current bulletin, 90-day
+  component strips, incident log
+- `404.html` — errata slip
 
-## Variants (top-bar switcher, persisted)
+## The one style
 
-- **Modern docs** — monochrome, hairlines, huge light display type. Accent
-  teal is quarantined to code, method badges and status.
-- **Terminal** — phosphor green mono everywhere, box corners, blinking cursor,
-  `##` heading prefixes.
-- **Retro OS** — Win95 grey bevels, teal desktop, sunken white reading pane.
-- **Brutalist** — pure black and white, Archivo 900 uppercase, safety orange,
-  3px borders, hard offset shadows, hover invert.
+Printed reference manual: paper and ink, IBM Plex Sans/Serif/Mono, amber
+highlighter accent with an exhaustive job list (see `DESIGN.md`), running head
+instead of a topbar, contents column + margin cross-references instead of a
+TOC rail, square-ruled listings and ledgers. Dark mode is the same manual
+under other lighting. No hero, no pills/badges/tags, no variant switcher.
 
-Dark/light toggle works in every variant (retro OS stays in its system
-palette). First visit respects `prefers-color-scheme`; choices persist in
-`localStorage`.
+## Interactions (hooks for `js/app.js`)
 
-## Interactions
-
-- Client-side search over a hand-maintained index: `Ctrl/Cmd+K` or `/`,
-  arrow keys, Enter to open, ranked by title then keyword match.
-- Code tabs (curl / JavaScript / Python) synced across the page and persisted,
-  with arrow-key tab navigation.
-- Copy buttons with clipboard API plus textarea fallback and Copied feedback.
-- Version switcher (v2 current / v1 legacy) that swaps real content: field
-  names, request examples, feature availability notes.
-- Anchor links on headings, scroll-spy on-this-page rail, mobile docs drawer.
-- Hand-rolled syntax highlighting, no library.
-- Mock "Send test request" on the reference page returns a canned 201.
-- Status uptime bars generated from a fixed fictional dataset.
-
-## Techniques borrowed (playbook)
-
-- Signature: degirum monochrome restraint. No shader hero; typography, spec
-  rows and code samples do the work, colour lives in data only.
-- Rolling-clone nav links, hairline spec tables, named easing tokens
-  (`--ease-house`, `--ease-expo`), product-pace motion, native scroll for docs.
-- Variant guidance for terminal, retro OS and brutalist skins from playbook
-  section 7, committed fully rather than tinted.
-- Anti-slop rules: no card grids, no stat strips, no gradient text, no glow,
-  no kicker labels, no banned hype copy, no em dashes.
+- Ctrl/Cmd+K or `/` opens the index (back-of-book search dialog,
+  `#search-dialog`, listbox results, amber `<mark>` matches).
+- Code tabs (`[data-tabs]`, curl/JavaScript/Python) synced + persisted;
+  copy buttons (`.copy-btn`) with `#copy-live` announcements.
+- Edition selector (`[data-edition-select]`, v2/v1) swaps real field names
+  via `.v1only`/`.v2only`; light/dark (`[data-mode-toggle]`) persisted,
+  respects `prefers-color-scheme`, pre-paint script prevents flash.
+- Scroll-spy marker on contents anchors (`[data-spy]`), heading anchors
+  (`h2/h3[data-section]`), mobile contents page (`#burger`, `body.nav-open`).
+- Mock runner in §3.4 (`#run-request`, `#run-request-422`, `#run-reset`,
+  `#run-output`, `#run-status`): canned 201 and 422, labelled simulated.
+- Status day ticks (`[data-uptime]`) with `[data-tick-readout]`; quickstart
+  tick-off (`[data-progress]`).
+- No-JS: contents navigates everything, all code panels show stacked,
+  v2 edition shown, status summaries in text.
 
 ## Run it
 
-No build step. Open `index.html` directly, or serve the folder:
-
-```sh
-python3 -m http.server 8000
-# then visit http://localhost:8000
-```
-
-Relative paths throughout, so it works from `file://` and from a GitHub Pages
-project subpath. Only external dependency is Google Fonts (Inter Tight, IBM
-Plex Mono, Archivo, Space Mono); the site stays readable if fonts fail.
+No build step. Open `index.html`, or serve the folder
+(`python3 -m http.server 8000`). Relative paths; works from `file://` and a
+GitHub Pages subpath. Only external dependency is Google Fonts (IBM Plex
+Sans/Serif/Mono, free/OFL); readable if fonts fail.

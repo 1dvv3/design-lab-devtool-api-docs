@@ -1,110 +1,108 @@
 <!doctype html>
-<html lang="en" data-variant="modern" data-mode="light" data-version="v2">
+<html lang="en" data-mode="light" data-version="v2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documentation · tickwork docs</title>
-<meta name="description" content="tickwork scheduling and queue API documentation: schedule jobs, receive signed webhooks, retry with backoff.">
+<title>tickwork reference manual · Chapter 1, Introduction</title>
+<meta name="description" content="tickwork scheduling and queue API reference manual: schedule jobs, receive signed webhooks, retry with backoff.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script>try{var r=document.documentElement;r.dataset.variant=localStorage.getItem("tw-variant")||"modern";r.dataset.mode=localStorage.getItem("tw-mode")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.version=localStorage.getItem("tw-version")||"v2";}catch(e){}</script>
+<script>try{var r=document.documentElement;r.dataset.mode=localStorage.getItem("tw-mode")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.version=localStorage.getItem("tw-version")||"v2";}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;family=Inter+Tight:wght@300;400;500;600&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="cover">
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
-  <button class="burger" id="burger" aria-expanded="false" aria-label="Open documentation menu">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
-  <a class="brand" href="index.html">
-    <svg class="mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="currentColor"/><rect x="13" y="2" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2" y="13" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="9" height="9" fill="currentColor" opacity=".35"/></svg>
-    <span class="roll"><span>tickwork</span><span aria-hidden="true">tickwork</span></span>
-    <span class="docs-tag">docs <span data-version-label>v2</span></span>
-  </a>
-  <nav class="topnav" aria-label="Primary">
-<a href="index.html" aria-current="page"><span class="roll"><span>Docs</span><span aria-hidden="true">Docs</span></span></a>
-<a href="quickstart.html"><span class="roll"><span>Quickstart</span><span aria-hidden="true">Quickstart</span></span></a>
-<a href="reference.html"><span class="roll"><span>Reference</span><span aria-hidden="true">Reference</span></span></a>
-<a href="changelog.html"><span class="roll"><span>Changelog</span><span aria-hidden="true">Changelog</span></span></a>
-<a href="status.html"><span class="roll"><span>Status</span><span aria-hidden="true">Status</span></span></a>
-  </nav>
-  <div class="topbar-right">
-    <button class="search-btn" data-open-search aria-label="Search documentation">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <span class="lbl">Search docs</span><kbd>Ctrl K</kbd>
-    </button>
-    <select class="ctl" id="version-select" aria-label="API version">
-      <option value="v2">v2 current</option>
-      <option value="v1">v1 legacy</option>
+<header class="running-head">
+  <button class="rh-contents" id="burger" aria-expanded="false" aria-controls="contents">Contents</button>
+  <a class="rh-title" href="index.html">tickwork reference manual</a>
+  <span class="rh-chapter">1 · Introduction</span>
+  <div class="rh-right">
+    <button class="rh-search" data-open-search><span class="lbl">Search the manual</span><kbd>Ctrl K</kbd></button>
+    <select class="rh-edition" id="version-select" data-edition-select aria-label="API edition">
+      <option value="v2">edition v2</option><option value="v1">edition v1</option>
     </select>
-    <select class="ctl" id="variant-select" aria-label="Design variant">
-      <option value="modern">Modern docs</option>
-      <option value="terminal">Terminal</option>
-      <option value="retro">Retro OS</option>
-      <option value="brutalist">Brutalist</option>
-    </select>
-    <button class="ctl" id="mode-toggle" aria-pressed="false">Dark</button>
+    <button class="rh-mode" id="mode-toggle" data-mode-toggle aria-pressed="false">Dark</button>
   </div>
 </header>
-<div class="scrim" aria-hidden="true"></div>
 <div class="layout">
-
-<aside class="sidebar" aria-label="Documentation">
-  <h2>Start</h2>
-  <ul>
-    <li><a href="index.html" aria-current="page">Overview</a></li>
-    <li><a href="quickstart.html">Quickstart</a></li>
-    <li><a href="quickstart.html#webhook">Webhooks</a></li>
-    <li><a href="quickstart.html#retries">Retries</a></li>
-  </ul>
-  <h2>Reference</h2>
-  <ul>
-    <li><a href="reference.html#authentication">Authentication</a></li>
-    <li><a href="reference.html#create-job"><span class="m m-post">POST</span>Create a job</a></li>
-    <li><a href="reference.html#get-job"><span class="m m-get">GET</span>Get a job</a></li>
-    <li><a href="reference.html#list-jobs"><span class="m m-get">GET</span>List jobs</a></li>
-    <li><a href="reference.html#cancel-job"><span class="m m-delete">DEL</span>Cancel a job</a></li>
-    <li><a href="reference.html#create-queue"><span class="m m-post">POST</span>Create a queue</a></li>
-    <li><a href="reference.html#list-queues"><span class="m m-get">GET</span>List queues</a></li>
-    <li><a href="reference.html#create-webhook"><span class="m m-post">POST</span>Register a webhook</a></li>
-    <li><a href="reference.html#list-deliveries"><span class="m m-get">GET</span>List deliveries</a></li>
-    <li><a href="reference.html#errors">Errors</a></li>
-  </ul>
-  <h2>Project</h2>
-  <ul>
-    <li><a href="changelog.html">Changelog</a></li>
-    <li><a href="status.html">Status</a></li>
-  </ul>
-</aside>
+<aside class="contents" id="contents" aria-label="Contents"><div class="contents-sticky">
+<h2>Contents</h2>
+<ol>
+<li class="ch"><a href="index.html" aria-current="page"><span class="no">1</span>Introduction<span class="dots"></span></a></li>
+<li><a href="#first-job" data-spy><span class="no">1.1</span>Your first job<span class="dots"></span></a></li>
+<li><a href="#how-it-works" data-spy><span class="no">1.2</span>How delivery works<span class="dots"></span></a></li>
+<li><a href="#endpoints" data-spy><span class="no">1.3</span>Endpoints in this manual<span class="dots"></span></a></li>
+<li><a href="#guarantees" data-spy><span class="no">1.4</span>Guarantees and limits<span class="dots"></span></a></li>
+<li class="ch"><a href="quickstart.html"><span class="no">2</span>Quickstart<span class="dots"></span></a></li>
+<li><a href="quickstart.html#api-key"><span class="no">2.1</span>Get an API key<span class="dots"></span></a></li>
+<li><a href="quickstart.html#schedule"><span class="no">2.3</span>Schedule a job<span class="dots"></span></a></li>
+<li><a href="quickstart.html#webhook"><span class="no">2.4</span>Receive the webhook<span class="dots"></span></a></li>
+<li class="ch"><a href="reference.html"><span class="no">3</span>API reference<span class="dots"></span></a></li>
+<li><a href="reference.html#create-job"><span class="no">3.4</span>Create a job<span class="dots"></span></a></li>
+<li><a href="reference.html#errors"><span class="no">3.12</span>Errors<span class="dots"></span></a></li>
+<li class="ch"><a href="changelog.html"><span class="no">4</span>Revision history<span class="dots"></span></a></li>
+<li class="ch"><a href="status.html"><span class="no">5</span>Service bulletins<span class="dots"></span></a></li>
+</ol>
+<div class="contents-foot">
+  <label>Edition <select data-edition-select aria-label="API edition"><option value="v2">v2</option><option value="v1">v1</option></select></label>
+  <button data-mode-toggle aria-pressed="false">Dark</button>
+</div>
+<p class="colophon">tickwork is a fictional API built for a design lab. Every key, job and incident in this manual is sample data; api.tickwork.dev does not resolve and nothing here calls a network.</p>
+</div></aside>
 
 <main id="main">
+  <p class="mono" style="color:var(--muted);font-size:.8125rem;margin:0 0 1.5rem">Reference manual · edition <span data-version-label>v2</span></p>
+  <h1 class="cover-title">tickwork</h1>
+  <p class="cover-sub">Scheduling and queue API. Post a job with a time or a cron expression; tickwork delivers it to your webhook when it is due.</p>
+  <hr class="cover-rule">
+  <table class="biblio">
+    <tr><th scope="row">Title</th><td>Scheduling and queue API</td></tr>
+    <tr><th scope="row">Edition</th><td>v2.4.0, 8 Dec 2026</td></tr>
+    <tr><th scope="row">Base URL</th><td>https://api.tickwork.dev</td></tr>
+    <tr><th scope="row">Auth</th><td>Bearer key (§3.1)</td></tr>
+    <tr><th scope="row">Format</th><td>JSON over HTTPS</td></tr>
+    <tr><th scope="row">Index</th><td>Ctrl K, or / anywhere</td></tr>
+  </table>
 
-<div class="prose">
-  <h1 class="display">Schedule the job.<br>We will run it on time.</h1>
-  <p class="lede">tickwork is a scheduling and queue API. Post a job with a time or a cron expression, and tickwork delivers it to your webhook when it is due, with retries, ordering per queue, and a delivery log you can audit.</p>
-  <div class="btnrow">
-    <a class="btn" href="quickstart.html">Read the quickstart</a>
-    <a class="btn ghost" href="reference.html">API reference</a>
-  </div>
-  <div class="callout warn v1only" role="note">
-    <span class="tag">You are reading v1</span>
-    <p>Version 1 stops accepting new jobs on 1 June 2027. Field names differ: v1 uses <code class="inline">schedule_at</code> and <code class="inline">retries</code> where v2 uses <code class="inline">run_at</code> and <code class="inline">max_attempts</code>. Switch back to v2 in the top bar, or read the <a class="inline" href="changelog.html#v200">migration notes</a>.</p>
-  </div>
+  <nav class="front-contents" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li class="ch"><a href="#first-job"><span class="no">1</span>Introduction<span class="dots"></span></a></li>
+      <li><a href="#first-job"><span class="no">1.1</span>Your first job<span class="dots"></span></a></li>
+      <li><a href="#how-it-works"><span class="no">1.2</span>How delivery works<span class="dots"></span></a></li>
+      <li><a href="#endpoints"><span class="no">1.3</span>Endpoints in this manual<span class="dots"></span></a></li>
+      <li><a href="#guarantees"><span class="no">1.4</span>Guarantees and limits<span class="dots"></span></a></li>
+      <li class="ch"><a href="quickstart.html"><span class="no">2</span>Quickstart, a procedure<span class="dots"></span></a></li>
+      <li><a href="quickstart.html#api-key"><span class="no">2.1</span>Get an API key<span class="dots"></span></a></li>
+      <li><a href="quickstart.html#install"><span class="no">2.2</span>Install an SDK, or use plain HTTPS<span class="dots"></span></a></li>
+      <li><a href="quickstart.html#schedule"><span class="no">2.3</span>Schedule a job<span class="dots"></span></a></li>
+      <li><a href="quickstart.html#webhook"><span class="no">2.4</span>Receive the webhook<span class="dots"></span></a></li>
+      <li><a href="quickstart.html#retries"><span class="no">2.5</span>Watch a retry happen<span class="dots"></span></a></li>
+      <li class="ch"><a href="reference.html"><span class="no">3</span>API reference<span class="dots"></span></a></li>
+      <li><a href="reference.html#authentication"><span class="no">3.1</span>Authentication<span class="dots"></span></a></li>
+      <li><a href="reference.html#create-job"><span class="no">3.4</span>Create a job<span class="dots"></span></a></li>
+      <li><a href="reference.html#list-deliveries"><span class="no">3.11</span>List deliveries<span class="dots"></span></a></li>
+      <li><a href="reference.html#errors"><span class="no">3.12</span>Errors<span class="dots"></span></a></li>
+      <li class="ch"><a href="changelog.html"><span class="no">4</span>Revision history<span class="dots"></span></a></li>
+      <li class="ch"><a href="status.html"><span class="no">5</span>Service bulletins<span class="dots"></span></a></li>
+    </ol>
+  </nav>
 
-  <h2 id="first-job">Your first job, in one request</h2>
-  <p>One POST creates a job. The response gives you an id, the state, and the exact time tickwork will first attempt delivery. Nothing runs on your servers until the webhook arrives.</p>
-  <div class="v2only"><div class="code" data-tabs>
-  <div class="code-head">
-    <div class="tabs" role="tablist" aria-label="Code language">
-      <button role="tab" data-lang="curl" aria-selected="true">curl</button>
-      <button role="tab" data-lang="js" aria-selected="false" tabindex="-1">JavaScript</button>
-      <button role="tab" data-lang="python" aria-selected="false" tabindex="-1">Python</button>
-    </div>
-    <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
-  </div>
-  <pre data-lang-panel="curl"><code data-lang="bash">curl -X POST https://api.tickwork.dev/v2/jobs \
+  <section class="entry" id="first-job">
+    <div class="entry-body">
+      <h2 data-section="1.1"><span class="no">1.1</span>Your first job</h2>
+      <p>One POST creates a job. The response gives you an id, the state, and the exact time tickwork will first attempt delivery. Nothing runs on your servers until the webhook arrives.</p>
+      <div class="v2only"><div class="listing" data-tabs>
+        <div class="listing-head"><span class="listing-title">Listing 1.1 — Create a job</span>
+          <div class="tabs" role="tablist" aria-label="Code language">
+            <button role="tab" data-lang="curl" aria-selected="true">curl</button>
+            <button role="tab" data-lang="js" aria-selected="false" tabindex="-1">JavaScript</button>
+            <button role="tab" data-lang="python" aria-selected="false" tabindex="-1">Python</button>
+          </div>
+          <button class="copy-btn needs-js" aria-label="Copy Listing 1.1">Copy</button></div>
+        <pre data-lang-panel="curl"><code data-lang="bash">curl -X POST https://api.tickwork.dev/v2/jobs \
   -H "Authorization: Bearer $TICKWORK_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: welcome-email-user-4812" \
@@ -114,7 +112,7 @@
     "payload": { "template": "welcome", "user_id": 4812 },
     "max_attempts": 5
   }'</code></pre>
-  <pre data-lang-panel="js" hidden><code data-lang="js">import Tickwork from "@tickwork/sdk";
+        <pre data-lang-panel="js" hidden><code data-lang="js">import Tickwork from "@tickwork/sdk";
 
 const tickwork = new Tickwork(process.env.TICKWORK_API_KEY);
 
@@ -127,7 +125,7 @@ const job = await tickwork.jobs.create({
 });
 
 console.log(job.id, job.state); // job_8f3ka92md71x scheduled</code></pre>
-  <pre data-lang-panel="python" hidden><code data-lang="python">import os
+        <pre data-lang-panel="python" hidden><code data-lang="python">import os
 from tickwork import Tickwork
 
 tickwork = Tickwork(api_key=os.environ["TICKWORK_API_KEY"])
@@ -141,80 +139,94 @@ job = tickwork.jobs.create(
 )
 
 print(job.id, job.state)  # job_8f3ka92md71x scheduled</code></pre>
-</div></div>
-  <div class="v1only"><div class="code">
-  <div class="code-head"><span class="fname">v1 request, legacy field names</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
-  <pre><code data-lang="bash">curl -X POST https://api.tickwork.dev/v1/jobs \
+      </div></div>
+      <div class="v1only"><div class="listing">
+        <div class="listing-head"><span class="listing-title">Listing 1.1 — Create a job, v1 field names</span>
+          <button class="copy-btn needs-js" aria-label="Copy Listing 1.1">Copy</button></div>
+        <pre><code data-lang="bash">curl -X POST https://api.tickwork.dev/v1/jobs \
   -H "Authorization: Bearer $TICKWORK_API_KEY" \
   -d '{
     "queue": "emails",
     "schedule_at": "2027-01-05T09:00:00Z",
     "data": { "template": "welcome", "user_id": 4812 },
     "retries": 4
-  }' </code></pre>
-</div></div>
+  }'</code></pre>
+      </div></div>
+    </div>
+    <aside class="margin">
+      <p class="v1-note v1only"><b>You are reading edition v1.</b> Version 1 stops accepting new jobs on 1 June 2027. It uses <code>schedule_at</code> and <code>retries</code> where v2 uses <code>run_at</code> and <code>max_attempts</code>. See the migration entry, <a href="changelog.html#v200">§4.6</a>.</p>
+      <p>New here? Work through the procedure in <a href="quickstart.html">Chapter 2</a> in order; it ends with a delivered webhook.</p>
+      <p>Field-by-field entry for this request: <a href="reference.html#create-job">§3.4 Create a job</a>.</p>
+    </aside>
+  </section>
 
-  <h2 id="how-it-works">How delivery works</h2>
-  <dl class="spec-rows">
-    <div class="row"><dt>schedule</dt><dd>Give a job an absolute <code class="inline">run_at</code> time, a <code class="inline">delay_seconds</code> offset, or a five-field <code class="inline">cron</code> expression with an IANA timezone. Recurring jobs create one child job per occurrence.</dd></div>
-    <div class="row"><dt>queue</dt><dd>Jobs sit in named queues. Each queue has a concurrency limit and optional FIFO ordering, so a burst of password resets never blocks invoice generation.</dd></div>
-    <div class="row"><dt>deliver</dt><dd>At the due time tickwork sends an HTTPS POST to your webhook with a signed body. Reply 2xx within 10 seconds and the job is done.</dd></div>
-    <div class="row"><dt>retry</dt><dd>A timeout or a 5xx reply schedules another attempt with exponential backoff and jitter. After the last attempt the job lands in the dead letter list, payload intact, ready to replay.</dd></div>
-  </dl>
+  <section class="entry" id="how-it-works">
+    <div class="entry-body">
+      <h2 data-section="1.2"><span class="no">1.2</span>How delivery works</h2>
+      <dl class="spec-rows">
+        <div class="row"><dt>schedule</dt><dd>Give a job an absolute <code>run_at</code> time, a <code>delay_seconds</code> offset, or a five-field <code>cron</code> expression with an IANA timezone. Recurring jobs create one child job per occurrence.</dd></div>
+        <div class="row"><dt>queue</dt><dd>Jobs sit in named queues. Each queue has a concurrency limit and optional FIFO ordering, so a burst of password resets never blocks invoice generation.</dd></div>
+        <div class="row"><dt>deliver</dt><dd>At the due time tickwork sends an HTTPS POST to your webhook with a signed body. Reply 2xx within 10 seconds and the job is done.</dd></div>
+        <div class="row"><dt>retry</dt><dd>A timeout or a 5xx reply schedules another attempt with exponential backoff and jitter. After the last attempt the job lands in the dead letter list, payload intact, ready to replay.</dd></div>
+      </dl>
+    </div>
+    <aside class="margin">
+      <p>Signature verification is worked through in <a href="quickstart.html#webhook">§2.4</a>; the header is <code>Tickwork-Signature</code>.</p>
+      <p>Backoff numbers: <a href="quickstart.html#retries">§2.5</a>.</p>
+    </aside>
+  </section>
 
-  <h2 id="endpoints">Endpoints</h2>
-  <p>Eight endpoints cover the whole surface. Everything else is fields on these.</p>
-  <div class="index-rows">
-    <a href="reference.html#create-job"><span class="path"><span class="method m-post">POST</span> /v2/jobs</span><span class="desc">Create a one-off or recurring job</span><span class="go">-&gt;</span></a>
-    <a href="reference.html#get-job"><span class="path"><span class="method m-get">GET</span> /v2/jobs/{id}</span><span class="desc">Fetch state, attempts and last error</span><span class="go">-&gt;</span></a>
-    <a href="reference.html#list-jobs"><span class="path"><span class="method m-get">GET</span> /v2/jobs</span><span class="desc">List and filter jobs by queue or state</span><span class="go">-&gt;</span></a>
-    <a href="reference.html#cancel-job"><span class="path"><span class="method m-delete">DELETE</span> /v2/jobs/{id}</span><span class="desc">Cancel a job that has not run yet</span><span class="go">-&gt;</span></a>
-    <a href="reference.html#create-queue"><span class="path"><span class="method m-post">POST</span> /v2/queues</span><span class="desc">Create a queue with its own concurrency</span><span class="go">-&gt;</span></a>
-    <a href="reference.html#list-queues"><span class="path"><span class="method m-get">GET</span> /v2/queues</span><span class="desc">Depth, lag and oldest waiting job</span><span class="go">-&gt;</span></a>
-    <a href="reference.html#create-webhook"><span class="path"><span class="method m-post">POST</span> /v2/webhooks</span><span class="desc">Register a delivery endpoint and secret</span><span class="go">-&gt;</span></a>
-    <a href="reference.html#list-deliveries"><span class="path"><span class="method m-get">GET</span> /v2/deliveries</span><span class="desc">Every attempt, response code and duration</span><span class="go">-&gt;</span></a>
-  </div>
+  <section class="entry" id="endpoints">
+    <div class="entry-body">
+      <h2 data-section="1.3"><span class="no">1.3</span>Endpoints in this manual</h2>
+      <p>Eight endpoints cover the whole surface. Everything else is fields on these.</p>
+      <div class="ledger-wrap"><table class="ledger">
+        <thead><tr><th scope="col">Entry</th><th scope="col">Synopsis</th><th scope="col">Purpose</th></tr></thead>
+        <tbody>
+          <tr><td class="num" style="text-align:left"><a href="reference.html#create-job">3.4</a></td><td class="mono"><span class="method m-post">POST</span> /v2/jobs</td><td>Create a one-off or recurring job</td></tr>
+          <tr><td class="num" style="text-align:left"><a href="reference.html#get-job">3.5</a></td><td class="mono"><span class="method m-get">GET</span> /v2/jobs/{id}</td><td>Fetch state, attempts and last error</td></tr>
+          <tr><td class="num" style="text-align:left"><a href="reference.html#list-jobs">3.6</a></td><td class="mono"><span class="method m-get">GET</span> /v2/jobs</td><td>List and filter jobs by queue or state</td></tr>
+          <tr><td class="num" style="text-align:left"><a href="reference.html#cancel-job">3.7</a></td><td class="mono"><span class="method m-delete">DELETE</span> /v2/jobs/{id}</td><td>Cancel a job that has not run yet</td></tr>
+          <tr><td class="num" style="text-align:left"><a href="reference.html#create-queue">3.8</a></td><td class="mono"><span class="method m-post">POST</span> /v2/queues</td><td>Create a queue with its own concurrency</td></tr>
+          <tr><td class="num" style="text-align:left"><a href="reference.html#list-queues">3.9</a></td><td class="mono"><span class="method m-get">GET</span> /v2/queues</td><td>Depth, lag and oldest waiting job</td></tr>
+          <tr><td class="num" style="text-align:left"><a href="reference.html#create-webhook">3.10</a></td><td class="mono"><span class="method m-post">POST</span> /v2/webhooks</td><td>Register a delivery endpoint and secret</td></tr>
+          <tr><td class="num" style="text-align:left"><a href="reference.html#list-deliveries">3.11</a></td><td class="mono"><span class="method m-get">GET</span> /v2/deliveries</td><td>Every attempt, response code and duration</td></tr>
+        </tbody></table></div>
+    </div>
+    <aside class="margin"><p>Errors for all eight are collected in one ledger, <a href="reference.html#errors">§3.12</a>.</p></aside>
+  </section>
 
-  <h2 id="guarantees">What tickwork guarantees</h2>
-  <p>Delivery is at-least-once: a job can arrive twice if your server accepts the first attempt and the acknowledgement is lost, so webhook handlers should treat the job id as an idempotency key. Jobs fire within two seconds of their due time at the 99th percentile under normal load, and never before it. Ordering is guaranteed only inside queues created with <code class="inline">fifo: true</code>, and only between jobs with the same <code class="inline">group_key</code>.</p>
-  <p>Payloads are stored encrypted at rest and deleted 30 days after a job reaches a final state. The <a class="inline" href="status.html">status page</a> shows the last 90 days per component, including the bad days.</p>
-
-  <div class="pager">
-    <span></span>
-    <a class="next" href="quickstart.html"><span class="dir">Next</span><span class="ttl">Quickstart</span></a>
-  </div>
-</div>
-
+  <section class="entry" id="guarantees">
+    <div class="entry-body">
+      <h2 data-section="1.4"><span class="no">1.4</span>Guarantees and limits</h2>
+      <p>Delivery is at-least-once: a job can arrive twice if your server accepts the first attempt and the acknowledgement is lost, so webhook handlers should treat the job id as an idempotency key. Jobs fire within two seconds of their due time at the 99th percentile under normal load, and never before it. Ordering is guaranteed only inside queues created with <code>fifo: true</code>, and only between jobs with the same <code>group_key</code>.</p>
+      <p>Payloads are stored encrypted at rest and deleted 30 days after a job reaches a final state.</p>
+      <p class="next-line">Next: <a href="quickstart.html">Chapter 2, Quickstart</a> — the procedure, start to finish.</p>
+    </div>
+    <aside class="margin">
+      <p>Current service state, including the bad days, is in <a href="status.html">Chapter 5</a>.</p>
+      <p>Idempotency on creation is a separate mechanism: <a href="reference.html#idempotency">§3.2</a>.</p>
+    </aside>
+  </section>
 </main>
-<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#first-job">Your first job</a></li>
-<li><a href="#how-it-works">How delivery works</a></li>
-<li><a href="#endpoints">Endpoints</a></li>
-<li><a href="#guarantees">Guarantees</a></li></ul></aside>
 </div>
-<footer>
-  <div>
-    <p style="margin:0 0 6px"><strong>tickwork</strong> is a fictional API built for a design lab. Every key, job and incident on this site is sample data.</p>
-    <p style="margin:0">Base URL <span class="mono">https://api.tickwork.dev</span> does not resolve. Nothing here calls a network.</p>
-  </div>
-  <nav aria-label="Footer">
-    <a href="quickstart.html">Quickstart</a>
-    <a href="reference.html">Reference</a>
-    <a href="changelog.html">Changelog</a>
-    <a href="status.html">Status</a>
-  </nav>
-</footer>
 
-<dialog class="search" id="search-dialog" aria-label="Search documentation">
-  <div class="search-box">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input type="search" placeholder="Search docs, endpoints, errors" aria-label="Search documentation" role="combobox" aria-expanded="false" aria-controls="search-results" autocomplete="off">
-    <kbd>esc</kbd>
+<dialog class="index" id="search-dialog" aria-label="Index">
+  <div class="index-inner">
+    <div class="index-head">
+      <h2>Index</h2>
+      <p>Terms, fields, headers and error codes, with the section that defines them.</p>
+      <div class="index-box">
+        <input type="search" placeholder="run_at, 422, Tickwork-Signature…" aria-label="Search the manual" role="combobox" aria-expanded="false" aria-controls="search-results" aria-activedescendant="" autocomplete="off">
+        <kbd>esc</kbd>
+      </div>
+    </div>
+    <ul class="search-results" id="search-results" role="listbox" aria-label="Index entries"></ul>
+    <p class="search-empty" hidden>Not in the index. Try a field name (<code>run_at</code>), an error code (<code>422</code>), or a concept (<code>cron</code>, <code>dead letter</code>).</p>
+    <div class="index-foot"><span>↑ ↓ move</span><span>enter open</span><span>Ctrl K or / anywhere</span></div>
   </div>
-  <ul class="search-results" id="search-results"></ul>
-  <p class="search-empty" hidden>No matches. Try an endpoint, a field name, or an error code.</p>
-  <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>ctrl</kbd>+<kbd>K</kbd> or <kbd>/</kbd> anywhere</span></div>
 </dialog>
-
+<p class="visually-hidden" id="copy-live" aria-live="polite"></p>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,117 +1,76 @@
 ---
-name: tickwork-docs
-description: Monochrome docs for a fictional scheduling and queue API. Accent colour is quarantined to code, data and status. Typography does the work.
+name: tickwork-manual
+description: A printed reference manual that happens to be searchable. One style, paper and ink, IBM Plex superfamily, amber highlighter.
 colors:
-  canvas: "#fafaf9"
-  surface: "#f1f1f0"
-  surface-2: "#e8e8e6"
-  ink: "#141414"
-  ink-muted: "#55554f"
-  hairline: "#dededb"
-  hairline-strong: "#c6c6c1"
-  code-bg: "#101114"
-  code-ink: "#e8e8ea"
-  accent: "#2f7d8a"
-  accent-bright: "#57b7c4"
-  ok: "#1e7d46"
-  warn: "#9a6a00"
+  paper: "#fcfcfa"
+  ink: "#17181c"
+  listing: "#f2f1ec"
+  amber: "#f2c230"
+  amber-deep: "#8a5a00"
+  ok: "#176b3a"
+  warn: "#8a5a00"
   danger: "#b3261e"
-  dark-canvas: "#0b0c0e"
-  dark-surface: "#121317"
-  dark-ink: "#f2f2f0"
-  dark-muted: "#a6a6a0"
-  dark-hairline: "#26272d"
+  dark-paper: "#101114"
+  dark-ink: "#eceae4"
+  dark-listing: "#17181d"
 typography:
-  display: { family: "Inter Tight", weight: 300, size: "clamp(3rem, 7vw, 5.5rem)", lineHeight: 1.0, tracking: "-0.035em" }
-  h1: { family: "Inter Tight", weight: 400, size: "clamp(2.25rem, 4.5vw, 3.25rem)", lineHeight: 1.05, tracking: "-0.03em" }
-  h2: { family: "Inter Tight", weight: 500, size: "1.5rem", lineHeight: 1.2, tracking: "-0.02em" }
-  h3: { family: "Inter Tight", weight: 600, size: "1.0625rem", lineHeight: 1.35 }
-  body: { family: "Inter Tight", weight: 400, size: "1rem", lineHeight: 1.6 }
-  small: { family: "Inter Tight", weight: 400, size: "0.875rem", lineHeight: 1.55 }
+  chapter: { family: "IBM Plex Sans", weight: 600, size: "clamp(1.9rem,4vw,2.5rem)" }
+  folio: { family: "IBM Plex Mono", weight: 500, size: "clamp(2.75rem,6vw,4.25rem)" }
+  section: { family: "IBM Plex Sans", weight: 600, size: "1.25rem" }
+  prose: { family: "IBM Plex Serif", weight: 400, size: "1.0625rem", lineHeight: 1.65 }
   code: { family: "IBM Plex Mono", weight: 400, size: "0.8125rem", lineHeight: 1.65 }
-rounded: { code: "8px", control: "6px", pill: "999px" }
-spacing: [4, 8, 12, 16, 24, 32, 48, 64, 96]
-components:
-  topbar: { background: "{colors.canvas}", borderBottom: "1px solid {colors.hairline}" }
-  code-block: { background: "{colors.code-bg}", color: "{colors.code-ink}", radius: "{rounded.code}" }
-  method-badge: { font: "{typography.code}", note: "accent family only, encodes HTTP method" }
+rounded: { all: "0" }
 ---
 
-# tickwork docs design
+# tickwork reference manual design (v2)
 
 ## Overview
-Operate/Read mode. A developer arrives with a job to schedule or an error to
-decode, so the page starts inside the task: endpoint index, code, tables.
-Signature move, from the playbook assignment: degirum monochrome restraint.
-No shader hero, no gradient, no illustration. A huge light headline, hairline
-spec rows, and code samples carry the whole page. Sample data is fictional
-and labelled as a demo where it could be mistaken for live data.
+One committed style: a printed technical manual that happens to be searchable.
+No hero, no skins, no label layer. Every piece of furniture carries information:
+section numbers other pages cite ("see §3.4"), a running head, contents with
+dotted leaders, numbered listings, a revision record, service bulletins, an
+errata slip, and Ctrl+K as the back-of-book index. Dark mode is the same manual
+under other lighting, not an inversion.
 
-## Colors
-One neutral ladder plus one muted teal. The accent has exactly three jobs:
-syntax highlighting inside code blocks, HTTP method and status encoding, and
-the focus ring. It is never a section background, never body text, never a
-button fill in the modern skin. Semantic colours (ok, warn, danger) appear
-only on the status page and in response codes. Variants remap the same token
-names: terminal is phosphor green on near black, retro OS is the Win95
-system palette with bevels, brutalist is pure black and white with safety
-orange. Those three are deliberate genre skins and exempt from the default
-restraint, but contrast and focus rules still hold in all four.
+Chapters: 1 Introduction (front matter: cover, bibliographic table, contents,
+then §1.1 with code), 2 Quickstart (numbered procedure, "Result:" lines,
+tick-off checkboxes), 3 API reference (manual entries: synopsis, field ledger,
+numbered listing, worked example in §3.4), 4 Revision history (record table,
+then entries; Added/Fixed lead the sentence), 5 Service bulletins (current
+bulletin, component ledgers, incident log). 404 is an errata slip.
+
+## Colour
+Paper `#fcfcfa`, ink `#17181c`, alpha-derived muted ink and hairlines, listing
+tint `#f2f1ec`. Dark: ground `#101114`, text `#eceae4`, listing `#17181d`.
+Amber `#f2c230` is the reader's highlighter. Its jobs, exhaustively: search-match
+highlighting, current-section marker in contents, text selection, focus
+underline, link-hover underline, today's tick on status strips, ticked
+quickstart checkbox. Never body text on paper (deep amber `#8a5a00` is the
+text-safe form, for POST and code numbers), never a button fill, never a
+background field. Semantic ok/warn/danger stay in status states, the incident
+log, and method words. Syntax: keys/keywords by weight, strings ok-green,
+numbers deep amber, comments faint italic.
 
 ## Typography
-Inter Tight for everything readable, IBM Plex Mono for code and data only.
-Display weight is 300 and stays there: resist 700. Headings tighten tracking
-as they grow. Body measure caps at 68ch. Tabular numerals in tables and
-status figures. Terminal variant sets the mono face everywhere, because
-there the mono is the content. Brutalist swaps display to Archivo 900
-uppercase with Space Mono labels.
+IBM Plex superfamily: Sans for titles, contents, tables, UI; Serif for prose
+only (1.0625rem/1.65, ≤68ch); Mono for code, synopses, folios, running head,
+contents numbers, tabular data. No display weight, no hero type.
 
 ## Layout
-Three columns on wide screens: docs nav (15rem), reading column (max 46rem),
-on-this-page rail (12.5rem) with scroll-spy. Below 1100px the rail drops.
-Below 820px the nav becomes a drawer behind a menu button. Whitespace comes
-from gaps and hairlines, not cards: index entries are hairline rows, not
-boxes. One radius geometry per skin, stated above and zeroed in the genre
-skins.
-
-## Elevation and depth
-Hairlines and a surface ladder. No shadows in the modern skin except the
-search dialog. Retro uses bevel borders, brutalist uses hard offset shadows,
-both as genre signals.
-
-## Shapes
-8px code blocks, 6px controls, pills only for method badges and the status
-dot label. Genre skins: radius 0 throughout.
-
-## Components
-Rolling-clone nav links (label duplicated in a clipped box, rolls on hover,
-gated to hover-capable pointers). Code blocks with language tabs (curl,
-JavaScript, Python), copy button with a width-locked Copied state, and
-hand-rolled syntax highlighting. Search dialog on Cmd/Ctrl+K or slash, with
-arrow-key navigation. Version switcher (v2 current, v1 legacy) that swaps
-real content differences, not just labels. Variant switcher and dark/light
-toggle persist in localStorage; first visit respects prefers-color-scheme.
-
-## Do's and don'ts
-Do: keep colour inside code and data, keep headings sentence case, put each
-number in the sentence it proves, label fictional data.
-Don't: gradient text, glow, glass panels, icon-tile card grids, stat strips,
-kicker labels above headings, emoji icons, arrows after every link, bounce
-easing, smooth-scroll hijacking (docs keep native scroll and anchors).
-
-## Responsive behavior
-Tested widths 320, 390, 768, 1024, 1440. Tables scroll inside their own
-wrapper. Code blocks scroll horizontally, never the page. Touch targets are
-at least 44px in the drawer and topbar controls.
+Running head (one ruled mono strip, sticky): title, current chapter, search
+prompt, edition selector, light/dark. Below: contents (15.5rem, dotted leaders,
+scroll-spy marker) | text (42rem) + margin (12.5rem) for cross-references,
+version notes and warnings. Home and 404 drop the contents column on desktop;
+on mobile contents is a full-screen contents page and margin notes fold inline
+with a left rule. Field ledgers restack at 390px; listings scroll inside their
+rules; the page never scrolls sideways. Radius 0, hairlines, no shadows/cards.
 
 ## Motion
-Two easings: house cubic-bezier(.25,.74,.22,.99) for theme cross-fades and
-nav rolls, expo cubic-bezier(.16,1,.3,1) for the search dialog and drawer.
-Product pace: 120 to 220ms for state changes. Transform and opacity only.
-Reduced motion removes rolls, slides and the blinking terminal cursor, and
-keeps colour feedback.
+Native scroll, instant anchors, no reveal-on-scroll. Index panel, tab underline,
+copy/runner feedback are text-or-underline changes. Reduced motion: all off.
 
-## Known gaps
-Search index is hand-maintained in js/app.js. The mock request runner on the
-reference page returns canned responses; it does not call a network. Status
-history bars are generated from a fixed fictional dataset.
+## Do / don't
+Do: cite section numbers, number listings, warnings in the margin, fictional-data
+note once in the colophon, "required" as a word in the ledger (absence = optional).
+Don't: heroes, ledes, eyebrows, pills/badges/tags, callout boxes, pager cards,
+rolling nav, rounded code cards, teal, variant skins.
