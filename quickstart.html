@@ -3,85 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 2, Quickstart · tickwork reference manual</title>
+<title>Quickstart · tickwork docs</title>
 <meta name="description" content="Schedule your first tickwork job and receive a signed webhook in five minutes.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>try{var r=document.documentElement;r.dataset.mode=localStorage.getItem("tw-mode")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.version=localStorage.getItem("tw-version")||"v2";}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&amp;family=Inter+Tight:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="running-head">
-  <button class="rh-contents" id="burger" aria-expanded="false" aria-controls="contents">Contents</button>
-  <a class="rh-title" href="index.html">tickwork reference manual</a>
-  <span class="rh-chapter">2 · Quickstart</span>
-  <div class="rh-right">
-    <button class="rh-search" data-open-search><span class="lbl">Search the manual</span><kbd>Ctrl K</kbd></button>
-    <select class="rh-edition" id="version-select" data-edition-select aria-label="API edition"><option value="v2">edition v2</option><option value="v1">edition v1</option></select>
-    <button class="rh-mode" id="mode-toggle" data-mode-toggle aria-pressed="false">Dark</button>
+<header class="topbar">
+  <button class="burger" id="burger" aria-expanded="false" aria-label="Open documentation menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <svg class="mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="currentColor"/><rect x="13" y="2" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2" y="13" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="9" height="9" fill="currentColor" opacity=".35"/></svg>
+    <span class="roll"><span>tickwork</span><span aria-hidden="true">tickwork</span></span>
+    <span class="docs-tag">docs <span data-version-label>v2</span></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+<a href="index.html"><span class="roll"><span>Docs</span><span aria-hidden="true">Docs</span></span></a>
+<a href="quickstart.html" aria-current="page"><span class="roll"><span>Quickstart</span><span aria-hidden="true">Quickstart</span></span></a>
+<a href="reference.html"><span class="roll"><span>Reference</span><span aria-hidden="true">Reference</span></span></a>
+<a href="changelog.html"><span class="roll"><span>Changelog</span><span aria-hidden="true">Changelog</span></span></a>
+<a href="status.html"><span class="roll"><span>Status</span><span aria-hidden="true">Status</span></span></a>
+  </nav>
+  <div class="topbar-right">
+    <button class="search-btn" data-open-search aria-label="Search documentation">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="lbl">Search docs</span><kbd>Ctrl K</kbd>
+    </button>
+    <select class="ctl" id="version-select" aria-label="API version">
+      <option value="v2">v2 current</option>
+      <option value="v1">v1 legacy</option>
+    </select>
+    <button class="ctl" id="mode-toggle" aria-pressed="false">Dark</button>
   </div>
 </header>
+<div class="scrim" aria-hidden="true"></div>
 <div class="layout">
-<aside class="contents" id="contents" aria-label="Contents"><div class="contents-sticky">
-<h2>Contents</h2><ol>
-<li class="ch"><a href="index.html"><span class="no">1</span>Introduction<span class="dots"></span></a></li>
-<li><a href="index.html#first-job"><span class="no">1.1</span>Your first job<span class="dots"></span></a></li>
-<li class="ch"><a href="quickstart.html" aria-current="page"><span class="no">2</span>Quickstart<span class="dots"></span></a></li>
-<li><a href="#api-key" data-spy><span class="no">2.1</span>Get an API key<span class="dots"></span></a></li>
-<li><a href="#install" data-spy><span class="no">2.2</span>Install an SDK<span class="dots"></span></a></li>
-<li><a href="#schedule" data-spy><span class="no">2.3</span>Schedule a job<span class="dots"></span></a></li>
-<li><a href="#webhook" data-spy><span class="no">2.4</span>Receive the webhook<span class="dots"></span></a></li>
-<li><a href="#retries" data-spy><span class="no">2.5</span>Watch a retry happen<span class="dots"></span></a></li>
-<li><a href="#next-steps" data-spy><span class="no">2.6</span>Where next<span class="dots"></span></a></li>
-<li class="ch"><a href="reference.html"><span class="no">3</span>API reference<span class="dots"></span></a></li>
-<li><a href="reference.html#create-job"><span class="no">3.4</span>Create a job<span class="dots"></span></a></li>
-<li><a href="reference.html#errors"><span class="no">3.12</span>Errors<span class="dots"></span></a></li>
-<li class="ch"><a href="changelog.html"><span class="no">4</span>Revision history<span class="dots"></span></a></li>
-<li class="ch"><a href="status.html"><span class="no">5</span>Service bulletins<span class="dots"></span></a></li>
-</ol>
-<div class="contents-foot"><label>Edition <select data-edition-select aria-label="API edition"><option value="v2">v2</option><option value="v1">v1</option></select></label><button data-mode-toggle aria-pressed="false">Dark</button></div>
-<p class="colophon">tickwork is a fictional API built for a design lab. Every key, job and incident in this manual is sample data; api.tickwork.dev does not resolve and nothing here calls a network.</p>
-</div></aside>
+
+<aside class="sidebar" aria-label="Documentation">
+  <h2>Start</h2>
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="quickstart.html" aria-current="page">Quickstart</a></li>
+    <li><a href="quickstart.html#webhook">Webhooks</a></li>
+    <li><a href="quickstart.html#retries">Retries</a></li>
+  </ul>
+  <h2>Reference</h2>
+  <ul>
+    <li><a href="reference.html#authentication">Authentication</a></li>
+    <li><a href="reference.html#create-job"><span class="m m-post">POST</span>Create a job</a></li>
+    <li><a href="reference.html#get-job"><span class="m m-get">GET</span>Get a job</a></li>
+    <li><a href="reference.html#list-jobs"><span class="m m-get">GET</span>List jobs</a></li>
+    <li><a href="reference.html#cancel-job"><span class="m m-delete">DEL</span>Cancel a job</a></li>
+    <li><a href="reference.html#create-queue"><span class="m m-post">POST</span>Create a queue</a></li>
+    <li><a href="reference.html#list-queues"><span class="m m-get">GET</span>List queues</a></li>
+    <li><a href="reference.html#create-webhook"><span class="m m-post">POST</span>Register a webhook</a></li>
+    <li><a href="reference.html#list-deliveries"><span class="m m-get">GET</span>List deliveries</a></li>
+    <li><a href="reference.html#errors">Errors</a></li>
+  </ul>
+  <h2>Project</h2>
+  <ul>
+    <li><a href="changelog.html">Changelog</a></li>
+    <li><a href="status.html">Status</a></li>
+  </ul>
+</aside>
 
 <main id="main">
-  <div class="chapter-head"><span class="folio">2</span><h1>Quickstart</h1>
-    <span class="edition-note">a procedure · about five minutes<br>edition <span data-version-label>v2</span></span></div>
-  <p class="v1-note v1only" style="max-width:42rem;margin-bottom:2rem"><b>You are reading edition v1.</b> These steps show v1 field names where they differ. Version 1 stops accepting new jobs on 1 June 2027; migration is <a href="changelog.html#v200">§4.6</a>.</p>
 
-  <section class="entry" id="api-key"><div class="entry-body">
-    <label class="tick needs-js"><input type="checkbox" data-progress="2.1"> done</label>
-    <h2 data-section="2.1"><span class="no">2.1</span>Get an API key</h2>
-    <p>Keys look like <code>tw_live_</code> followed by 32 characters. A test key (<code>tw_test_</code>) runs against the same API but delivers to a sandbox log instead of your webhook, which makes it safe for CI. Keep keys server-side and send them as a bearer token.</p>
-    <div class="listing"><div class="listing-head"><span class="listing-title">Listing 2.1 — Set the key</span><button class="copy-btn needs-js" aria-label="Copy Listing 2.1">Copy</button></div>
-    <pre><code data-lang="bash">export TICKWORK_API_KEY="tw_test_9f27c1a4b6d84e02a51c7d3f08b6e419"</code></pre></div>
-    <p class="result"><b>Result:</b> the key is in your shell environment. The key above is a sample; it authenticates nothing.</p>
-  </div><aside class="margin"><p>How keys are checked, and what a revoked key returns: <a href="reference.html#authentication">§3.1</a>.</p></aside></section>
+<div class="prose">
+  <h1>Quickstart</h1>
+  <p class="lede">From API key to a delivered webhook in about five minutes. The examples use a welcome email job; swap the payload for your own work.</p>
+  <div class="callout warn v1only" role="note">
+    <span class="tag">Version 1</span>
+    <p>These steps show v1 field names where they differ. Version 1 stops accepting new jobs on 1 June 2027.</p>
+  </div>
 
-  <section class="entry" id="install"><div class="entry-body">
-    <label class="tick needs-js"><input type="checkbox" data-progress="2.2"> done</label>
-    <h2 data-section="2.2"><span class="no">2.2</span>Install an SDK, or use plain HTTPS</h2>
-    <p>The API is JSON over HTTPS, so curl is a complete client. The JavaScript and Python SDKs add typed errors and automatic retry of safe requests.</p>
-    <div class="listing"><div class="listing-head"><span class="listing-title">Listing 2.2 — Install</span><button class="copy-btn needs-js" aria-label="Copy Listing 2.2">Copy</button></div>
-    <pre><code data-lang="bash">npm install @tickwork/sdk
-pip install tickwork</code></pre></div>
-    <p class="result"><b>Result:</b> either SDK installed, or nothing installed and curl ready. Both paths are shown from here on.</p>
-  </div><aside class="margin"><p>Language choice is remembered across every listing in the manual.</p></aside></section>
-
-  <section class="entry" id="schedule"><div class="entry-body">
-    <label class="tick needs-js"><input type="checkbox" data-progress="2.3"> done</label>
-    <h2 data-section="2.3"><span class="no">2.3</span>Schedule a job</h2>
-    <p class="v2only">Create a job in the <code>emails</code> queue. The queue is created on first use with a default concurrency of 10. <code>run_at</code> must be in the future and in UTC; use <code>cron</code> plus <code>timezone</code> for recurring work in local time.</p>
-    <p class="v1only">Create a job in the <code>emails</code> queue. In v1 the time field is <code>schedule_at</code>, the body field is <code>data</code>, and <code>retries</code> counts attempts after the first, so <code>retries: 4</code> means five attempts in total.</p>
-    <div class="v2only"><div class="listing" data-tabs>
-      <div class="listing-head"><span class="listing-title">Listing 2.3 — Schedule the welcome email</span>
-        <div class="tabs" role="tablist" aria-label="Code language">
-          <button role="tab" data-lang="curl" aria-selected="true">curl</button>
-          <button role="tab" data-lang="js" aria-selected="false" tabindex="-1">JavaScript</button>
-          <button role="tab" data-lang="python" aria-selected="false" tabindex="-1">Python</button></div>
-        <button class="copy-btn needs-js" aria-label="Copy Listing 2.3">Copy</button></div>
-      <pre data-lang-panel="curl"><code data-lang="bash">curl -X POST https://api.tickwork.dev/v2/jobs \
+  <ol class="steps">
+    <li>
+      <h3 id="api-key">Get an API key</h3>
+      <p>Keys look like <code class="inline">tw_live_</code> followed by 32 characters. A test key (<code class="inline">tw_test_</code>) runs against the same API but delivers to a sandbox log instead of your webhook, which makes it safe for CI. Keep keys server-side and send them as a bearer token.</p>
+      <div class="code">
+  <div class="code-head"><span class="fname">shell</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
+  <pre><code data-lang="bash">export TICKWORK_API_KEY="tw_test_9f27c1a4b6d84e02a51c7d3f08b6e419"</code></pre>
+</div>
+      <p class="small">The key above is a sample. It authenticates nothing.</p>
+    </li>
+    <li>
+      <h3 id="install">Install an SDK, or use plain HTTPS</h3>
+      <p>The API is JSON over HTTPS, so curl is a complete client. The JavaScript and Python SDKs add typed errors and automatic retry of safe requests.</p>
+      <div class="code">
+  <div class="code-head"><span class="fname">shell</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
+  <pre><code data-lang="bash">npm install @tickwork/sdk
+pip install tickwork</code></pre>
+</div>
+    </li>
+    <li>
+      <h3 id="schedule">Schedule a job</h3>
+      <p class="v2only">Create a job in the <code class="inline">emails</code> queue. The queue is created on first use with a default concurrency of 10. <code class="inline">run_at</code> must be in the future and in UTC; use <code class="inline">cron</code> plus <code class="inline">timezone</code> for recurring work in local time.</p>
+      <p class="v1only">Create a job in the <code class="inline">emails</code> queue. In v1 the time field is <code class="inline">schedule_at</code>, the body field is <code class="inline">data</code>, and <code class="inline">retries</code> counts attempts after the first, so <code class="inline">retries: 4</code> means five attempts in total.</p>
+      <div class="v2only"><div class="code" data-tabs>
+  <div class="code-head">
+    <div class="tabs" role="tablist" aria-label="Code language">
+      <button role="tab" data-lang="curl" aria-selected="true">curl</button>
+      <button role="tab" data-lang="js" aria-selected="false" tabindex="-1">JavaScript</button>
+      <button role="tab" data-lang="python" aria-selected="false" tabindex="-1">Python</button>
+    </div>
+    <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+  </div>
+  <pre data-lang-panel="curl"><code data-lang="bash">curl -X POST https://api.tickwork.dev/v2/jobs \
   -H "Authorization: Bearer $TICKWORK_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: welcome-email-user-4812" \
@@ -91,7 +125,7 @@ pip install tickwork</code></pre></div>
     "payload": { "template": "welcome", "user_id": 4812 },
     "max_attempts": 5
   }'</code></pre>
-      <pre data-lang-panel="js" hidden><code data-lang="js">import Tickwork from "@tickwork/sdk";
+  <pre data-lang-panel="js" hidden><code data-lang="js">import Tickwork from "@tickwork/sdk";
 
 const tickwork = new Tickwork(process.env.TICKWORK_API_KEY);
 
@@ -104,7 +138,7 @@ const job = await tickwork.jobs.create({
 });
 
 console.log(job.id, job.state); // job_8f3ka92md71x scheduled</code></pre>
-      <pre data-lang-panel="python" hidden><code data-lang="python">import os
+  <pre data-lang-panel="python" hidden><code data-lang="python">import os
 from tickwork import Tickwork
 
 tickwork = Tickwork(api_key=os.environ["TICKWORK_API_KEY"])
@@ -118,20 +152,22 @@ job = tickwork.jobs.create(
 )
 
 print(job.id, job.state)  # job_8f3ka92md71x scheduled</code></pre>
-    </div></div>
-    <div class="v1only"><div class="listing">
-      <div class="listing-head"><span class="listing-title">Listing 2.3 — Schedule, v1 field names</span><button class="copy-btn needs-js" aria-label="Copy Listing 2.3">Copy</button></div>
-      <pre><code data-lang="bash">curl -X POST https://api.tickwork.dev/v1/jobs \
+</div></div>
+      <div class="v1only"><div class="code">
+  <div class="code-head"><span class="fname">v1 request</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
+  <pre><code data-lang="bash">curl -X POST https://api.tickwork.dev/v1/jobs \
   -H "Authorization: Bearer $TICKWORK_API_KEY" \
-  -d '{
+  -d '{{
     "queue": "emails",
     "schedule_at": "2027-01-05T09:00:00Z",
-    "data": { "template": "welcome", "user_id": 4812 },
+    "data": {{ "template": "welcome", "user_id": 4812 }},
     "retries": 4
-  }'</code></pre></div></div>
-    <p>You get back the job with its id and state:</p>
-    <div class="listing"><div class="listing-head"><span class="listing-title">Listing 2.4 — Response, 201 Created</span><button class="copy-btn needs-js" aria-label="Copy Listing 2.4">Copy</button></div>
-    <pre><code data-lang="json">{
+  }}' </code></pre>
+</div></div>
+      <p>You get back the job with its id and state:</p>
+      <div class="code">
+  <div class="code-head"><span class="fname">201 Created</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
+  <pre><code data-lang="json">{{
   "id": "job_8f3ka92md71x",
   "queue": "emails",
   "state": "scheduled",
@@ -139,33 +175,30 @@ print(job.id, job.state)  # job_8f3ka92md71x scheduled</code></pre>
   "attempts": 0,
   "max_attempts": 5,
   "created_at": "2027-01-04T22:14:03Z"
-}</code></pre></div>
-    <p class="result"><b>Result:</b> a job id and state <code>scheduled</code>. If <code>run_at</code> is in the past you get <code>422</code> instead; see <a href="reference.html#errors">§3.12</a>.</p>
-  </div><aside class="margin">
-    <p>Every field on this request, including <code>cron</code> and <code>group_key</code>: <a href="reference.html#create-job">§3.4</a>.</p>
-    <p>The <code>Idempotency-Key</code> makes this create safe to retry: <a href="reference.html#idempotency">§3.2</a>.</p>
-  </aside></section>
-
-  <section class="entry" id="webhook"><div class="entry-body">
-    <label class="tick needs-js"><input type="checkbox" data-progress="2.4"> done</label>
-    <h2 data-section="2.4"><span class="no">2.4</span>Receive the webhook</h2>
-    <p>Register an endpoint once per environment. When a job is due, tickwork POSTs the payload with three headers: <code>Tickwork-Job-Id</code>, <code>Tickwork-Attempt</code> and <code>Tickwork-Signature</code>. Verify the signature before you trust the body. It is an HMAC-SHA256 of the raw request body, keyed with your webhook secret, hex encoded.</p>
-    <div class="listing" data-tabs>
-      <div class="listing-head"><span class="listing-title">Listing 2.5 — Register, then verify</span>
-        <div class="tabs" role="tablist" aria-label="Code language">
-          <button role="tab" data-lang="curl" aria-selected="true">curl</button>
-          <button role="tab" data-lang="js" aria-selected="false" tabindex="-1">JavaScript</button>
-          <button role="tab" data-lang="python" aria-selected="false" tabindex="-1">Python</button></div>
-        <button class="copy-btn needs-js" aria-label="Copy Listing 2.5">Copy</button></div>
-      <pre data-lang-panel="curl"><code data-lang="bash">curl -X POST https://api.tickwork.dev/v2/webhooks \
+}}</code></pre>
+</div>
+    </li>
+    <li>
+      <h3 id="webhook">Receive the webhook</h3>
+      <p>Register an endpoint once per environment. When a job is due, tickwork POSTs the payload with three headers: <code class="inline">Tickwork-Job-Id</code>, <code class="inline">Tickwork-Attempt</code> and <code class="inline">Tickwork-Signature</code>. Verify the signature before you trust the body. It is an HMAC-SHA256 of the raw request body, keyed with your webhook secret, hex encoded.</p>
+      <div class="code" data-tabs>
+  <div class="code-head">
+    <div class="tabs" role="tablist" aria-label="Code language">
+      <button role="tab" data-lang="curl" aria-selected="true">curl</button>
+      <button role="tab" data-lang="js" aria-selected="false" tabindex="-1">JavaScript</button>
+      <button role="tab" data-lang="python" aria-selected="false" tabindex="-1">Python</button>
+    </div>
+    <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+  </div>
+  <pre data-lang-panel="curl"><code data-lang="bash">curl -X POST https://api.tickwork.dev/v2/webhooks \
   -H "Authorization: Bearer $TICKWORK_API_KEY" \
-  -d '{
+  -d '{{
     "url": "https://api.example.com/hooks/tickwork",
     "events": ["job.due"]
-  }'</code></pre>
-      <pre data-lang-panel="js" hidden><code data-lang="js">import crypto from "node:crypto";
+  }}' </code></pre>
+  <pre data-lang-panel="js" hidden><code data-lang="js">import crypto from "node:crypto";
 
-export function verify(rawBody, signature, secret) {
+export function verify(rawBody, signature, secret) {{
   const expected = crypto
     .createHmac("sha256", secret)
     .update(rawBody)
@@ -174,17 +207,17 @@ export function verify(rawBody, signature, secret) {
     Buffer.from(expected),
     Buffer.from(signature)
   );
-}
+}}
 
 // In your handler: reply 200 fast, do slow work after.
-app.post("/hooks/tickwork", (req, res) => {
-  if (!verify(req.rawBody, req.get("Tickwork-Signature"), secret)) {
+app.post("/hooks/tickwork", (req, res) => {{
+  if (!verify(req.rawBody, req.get("Tickwork-Signature"), secret)) {{
     return res.status(401).end();
-  }
+  }}
   enqueueLocally(req.body.payload);
   res.status(200).end();
-});</code></pre>
-      <pre data-lang-panel="python" hidden><code data-lang="python">import hashlib
+}});</code></pre>
+  <pre data-lang-panel="python" hidden><code data-lang="python">import hashlib
 import hmac
 
 def verify(raw_body: bytes, signature: str, secret: str) -> bool:
@@ -192,45 +225,66 @@ def verify(raw_body: bytes, signature: str, secret: str) -> bool:
         secret.encode(), raw_body, hashlib.sha256
     ).hexdigest()
     return hmac.compare_digest(expected, signature)</code></pre>
-    </div>
-    <p>Reply with any 2xx status within 10 seconds. If your handler needs longer, acknowledge first and process from your own queue: the delivery counts as successful the moment you reply.</p>
-    <p class="result"><b>Result:</b> at the due time your endpoint receives the payload, signature verified, and your 2xx closes the job.</p>
-  </div><aside class="margin">
-    <p><b>Warning.</b> Verify against the raw body, not re-serialised JSON. Key order changes break the HMAC.</p>
-    <p>Secret rotation and the 24-hour overlap: <a href="reference.html#create-webhook">§3.10</a>.</p>
-  </aside></section>
+</div>
+      <p>Reply with any 2xx status within 10 seconds. If your handler needs longer, acknowledge first and process from your own queue: the delivery counts as successful the moment you reply.</p>
+    </li>
+    <li>
+      <h3 id="retries">Watch a retry happen</h3>
+      <p>Point a test webhook at an endpoint that returns 500 and watch the attempts in the delivery log. Backoff starts at 30 seconds, doubles each attempt, and adds up to 20 percent jitter, capped at one hour between attempts.</p>
+      <div class="code">
+  <div class="code-head"><span class="fname">shell</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
+  <pre><code data-lang="bash">curl "https://api.tickwork.dev/v2/deliveries?job_id=job_8f3ka92md71x" \
+  -H "Authorization: Bearer $TICKWORK_API_KEY"</code></pre>
+</div>
+      <p>After the final attempt the job moves to state <code class="inline">dead</code>. Replay it with <code class="inline">POST /v2/jobs/{id}/replay</code> once the cause is fixed; the payload and attempt history are kept for 30 days.</p>
+    </li>
+  </ol>
 
-  <section class="entry" id="retries"><div class="entry-body">
-    <label class="tick needs-js"><input type="checkbox" data-progress="2.5"> done</label>
-    <h2 data-section="2.5"><span class="no">2.5</span>Watch a retry happen</h2>
-    <p>Point a test webhook at an endpoint that returns 500 and watch the attempts in the delivery log. Backoff starts at 30 seconds, doubles each attempt, and adds up to 20 percent jitter, capped at one hour between attempts.</p>
-    <div class="listing"><div class="listing-head"><span class="listing-title">Listing 2.6 — Read the delivery log</span><button class="copy-btn needs-js" aria-label="Copy Listing 2.6">Copy</button></div>
-    <pre><code data-lang="bash">curl "https://api.tickwork.dev/v2/deliveries?job_id=job_8f3ka92md71x" \
-  -H "Authorization: Bearer $TICKWORK_API_KEY"</code></pre></div>
-    <p>After the final attempt the job moves to state <code>dead</code>. Replay it with <code>POST /v2/jobs/{id}/replay</code> once the cause is fixed; the payload and attempt history are kept for 30 days.</p>
-    <p class="result"><b>Result:</b> one delivery record per attempt, with status and duration. That log is the audit trail for everything in this chapter.</p>
-  </div><aside class="margin"><p>Delivery records, field by field: <a href="reference.html#list-deliveries">§3.11</a>. Dead letter replay arrived in <a href="changelog.html#v230">v2.3.0</a>.</p></aside></section>
+  <h2 id="next-steps">Next steps</h2>
+  <ul class="tight">
+    <li><a class="inline" href="reference.html#create-job">Create a job</a> covers cron expressions, FIFO groups and payload limits.</li>
+    <li><a class="inline" href="reference.html#idempotency">Idempotency keys</a> make job creation safe to retry from flaky networks.</li>
+    <li><a class="inline" href="reference.html#errors">Errors</a> lists every code the API returns and which ones are worth retrying.</li>
+  </ul>
 
-  <section class="entry" id="next-steps"><div class="entry-body">
-    <h2 data-section="2.6"><span class="no">2.6</span>Where next</h2>
-    <ul>
-      <li><a href="reference.html#create-job">§3.4 Create a job</a> covers cron expressions, FIFO groups and payload limits.</li>
-      <li><a href="reference.html#idempotency">§3.2 Idempotency keys</a> make job creation safe to retry from flaky networks.</li>
-      <li><a href="reference.html#errors">§3.12 Errors</a> lists every code the API returns and which ones are worth retrying.</li>
-    </ul>
-    <p class="next-line">Next: <a href="reference.html">Chapter 3, API reference</a> — the entries themselves.</p>
-  </div><aside class="margin"><p>Stuck on a term? The index (Ctrl K) lists fields and error codes, not just pages.</p></aside></section>
-</main>
+  <div class="pager">
+    <a href="index.html"><span class="dir">Previous</span><span class="ttl">Overview</span></a>
+    <a class="next" href="reference.html"><span class="dir">Next</span><span class="ttl">API reference</span></a>
+  </div>
 </div>
 
-<dialog class="index" id="search-dialog" aria-label="Index"><div class="index-inner">
-  <div class="index-head"><h2>Index</h2><p>Terms, fields, headers and error codes, with the section that defines them.</p>
-    <div class="index-box"><input type="search" placeholder="run_at, 422, Tickwork-Signature…" aria-label="Search the manual" role="combobox" aria-expanded="false" aria-controls="search-results" aria-activedescendant="" autocomplete="off"><kbd>esc</kbd></div></div>
-  <ul class="search-results" id="search-results" role="listbox" aria-label="Index entries"></ul>
-  <p class="search-empty" hidden>Not in the index. Try a field name (<code>run_at</code>), an error code (<code>422</code>), or a concept (<code>cron</code>, <code>dead letter</code>).</p>
-  <div class="index-foot"><span>↑ ↓ move</span><span>enter open</span><span>Ctrl K or / anywhere</span></div>
-</div></dialog>
-<p class="visually-hidden" id="copy-live" aria-live="polite"></p>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#api-key">Get an API key</a></li>
+<li><a href="#install">Install an SDK</a></li>
+<li><a href="#schedule">Schedule a job</a></li>
+<li><a href="#webhook">Receive the webhook</a></li>
+<li><a href="#retries">Watch a retry</a></li>
+<li><a href="#next-steps">Next steps</a></li></ul></aside>
+</div>
+<footer>
+  <div>
+    <p style="margin:0 0 6px"><strong>tickwork</strong> is a fictional API built for a design lab. Every key, job and incident on this site is sample data.</p>
+    <p style="margin:0">Base URL <span class="mono">https://api.tickwork.dev</span> does not resolve. Nothing here calls a network.</p>
+  </div>
+  <nav aria-label="Footer">
+    <a href="quickstart.html">Quickstart</a>
+    <a href="reference.html">Reference</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="status.html">Status</a>
+  </nav>
+</footer>
+
+<dialog class="search" id="search-dialog" aria-label="Search documentation">
+  <div class="search-box">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="Search docs, endpoints, errors" aria-label="Search documentation" role="combobox" aria-expanded="false" aria-controls="search-results" autocomplete="off">
+    <kbd>esc</kbd>
+  </div>
+  <ul class="search-results" id="search-results"></ul>
+  <p class="search-empty" hidden>No matches. Try an endpoint, a field name, or an error code.</p>
+  <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>ctrl</kbd>+<kbd>K</kbd> or <kbd>/</kbd> anywhere</span></div>
+</dialog>
+
 <script src="js/app.js"></script>
 </body>
 </html>
