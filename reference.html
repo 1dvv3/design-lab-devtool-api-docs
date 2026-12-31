@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-mode="light" data-version="v2">
+<html lang="en" data-mode="light" data-version="v2" data-build="v3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,31 +15,29 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
-  <button class="burger" id="burger" aria-expanded="false" aria-label="Open documentation menu">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <button class="burger" id="burger" aria-expanded="false" aria-label="Open documentation menu"><span class="burger-bars" aria-hidden="true"><i></i><i></i></span>
   </button>
   <a class="brand" href="index.html">
     <svg class="mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="currentColor"/><rect x="13" y="2" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2" y="13" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="9" height="9" fill="currentColor" opacity=".35"/></svg>
-    <span class="roll"><span>tickwork</span><span aria-hidden="true">tickwork</span></span>
-    <span class="docs-tag">docs <span data-version-label>v2</span></span>
+    <span class="brand-name">tickwork</span>
   </a>
   <nav class="topnav" aria-label="Primary">
-<a href="index.html"><span class="roll"><span>Docs</span><span aria-hidden="true">Docs</span></span></a>
-<a href="quickstart.html"><span class="roll"><span>Quickstart</span><span aria-hidden="true">Quickstart</span></span></a>
-<a href="reference.html" aria-current="page"><span class="roll"><span>Reference</span><span aria-hidden="true">Reference</span></span></a>
-<a href="changelog.html"><span class="roll"><span>Changelog</span><span aria-hidden="true">Changelog</span></span></a>
-<a href="status.html"><span class="roll"><span>Status</span><span aria-hidden="true">Status</span></span></a>
+<a href="index.html">Docs</a>
+<a href="quickstart.html">Quickstart</a>
+<a href="reference.html" aria-current="page">Reference</a>
+<a href="changelog.html">Changelog</a>
+<a href="status.html">Status</a>
   </nav>
   <div class="topbar-right">
     <button class="search-btn" data-open-search aria-label="Search documentation">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <span class="lbl">Search docs</span><kbd>Ctrl K</kbd>
+      <span class="lbl">Search docs</span><kbd data-kbd-search>Ctrl K</kbd>
     </button>
     <select class="ctl" id="version-select" aria-label="API version">
       <option value="v2">v2 current</option>
       <option value="v1">v1 legacy</option>
     </select>
-    <button class="ctl" id="mode-toggle" aria-pressed="false">Dark</button>
+    <button class="ctl mode-toggle" id="mode-toggle" aria-pressed="false" aria-label="Switch to dark mode"><svg class="ic ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.5Z"/></svg><svg class="ic ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span class="mode-lbl">Dark</span></button>
   </div>
 </header>
 <div class="scrim" aria-hidden="true"></div>
@@ -59,7 +57,7 @@
     <li><a href="reference.html#create-job"><span class="m m-post">POST</span>Create a job</a></li>
     <li><a href="reference.html#get-job"><span class="m m-get">GET</span>Get a job</a></li>
     <li><a href="reference.html#list-jobs"><span class="m m-get">GET</span>List jobs</a></li>
-    <li><a href="reference.html#cancel-job"><span class="m m-delete">DEL</span>Cancel a job</a></li>
+    <li><a href="reference.html#cancel-job"><span class="m m-delete">DELETE</span>Cancel a job</a></li>
     <li><a href="reference.html#create-queue"><span class="m m-post">POST</span>Create a queue</a></li>
     <li><a href="reference.html#list-queues"><span class="m m-get">GET</span>List queues</a></li>
     <li><a href="reference.html#create-webhook"><span class="m m-post">POST</span>Register a webhook</a></li>
@@ -86,7 +84,7 @@
   <h2 id="authentication">Authentication</h2>
   <p>Send your API key as a bearer token on every request. Test keys (<code class="inline">tw_test_</code>) deliver to a sandbox log; live keys (<code class="inline">tw_live_</code>) deliver to your registered webhook. A request with a missing or revoked key returns <code class="inline">401</code> with code <code class="inline">unauthorized</code>.</p>
   <div class="code">
-  <div class="code-head"><span class="fname">header, sample key</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
+  <div class="code-head"><span class="fname"></span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
   <pre><code data-lang="bash">Authorization: Bearer tw_live_9f27c1a4b6d84e02a51c7d3f08b6e419</code></pre>
 </div>
 
@@ -97,11 +95,11 @@
   <h2 id="pagination">Pagination</h2>
   <p>List endpoints return at most 100 items. Pass <code class="inline">limit</code> to ask for fewer, and follow <code class="inline">next_cursor</code> until it comes back null. Cursors are opaque and expire after one hour.</p>
   <div class="code">
-  <div class="code-head"><span class="fname">list envelope</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
-  <pre><code data-lang="json">{{
-  "data": [ {{ "id": "job_8f3ka92md71x", "state": "scheduled" }} ],
+  <div class="code-head"><span class="fname"></span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
+  <pre><code data-lang="json">{
+  "data": [ { "id": "job_8f3ka92md71x", "state": "scheduled" } ],
   "next_cursor": "cur_01J9ZK4M8Q2W"
-}}</code></pre>
+}</code></pre>
 </div>
 
   <h2 id="rate-limits">Rate limits</h2>
@@ -111,16 +109,16 @@
 
   <h2 id="create-job">Create a job</h2>
   <div class="endpoint"><span class="method m-post">POST</span><span class="url">/v2/jobs</span></div>
-  <p>Creates a one-off job, or a recurring schedule when <code class="inline">cron</code> is set. Exactly one of <code class="inline">run_at</code>, <code class="inline">delay_seconds</code> or <code class="inline">cron</code> is required. The queue is created on first use if it does not exist.</p>
-  <div class="table-wrap"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td><span class="mono">queue</span><br><span class="req">required</span></td><td><span class="mono">string</span></td><td>Queue name, 1 to 64 characters: lowercase letters, digits, hyphens.</td></tr>
-<tr><td><span class="mono">run_at</span><br><span class="opt">optional</span></td><td><span class="mono">string, ISO 8601</span></td><td>Absolute due time in UTC. Must be in the future, at most one year ahead.</td></tr>
-<tr><td><span class="mono">delay_seconds</span><br><span class="opt">optional</span></td><td><span class="mono">integer</span></td><td>Due time as an offset from now, 0 to 31536000.</td></tr>
-<tr><td><span class="mono">cron</span><br><span class="opt">optional</span></td><td><span class="mono">string</span></td><td>Five-field cron expression, for example <span class='mono'>0 9 * * MON</span>. Minimum interval is one minute.</td></tr>
-<tr><td><span class="mono">timezone</span><br><span class="opt">optional</span></td><td><span class="mono">string</span></td><td>IANA timezone for cron, default <span class='mono'>UTC</span>. Daylight saving gaps skip the occurrence; overlaps run once.</td></tr>
+  <p>Creates a one-off job, or a recurring schedule when <code class="inline">cron</code> is set. Exactly one of <code class="inline">run_at</code>, <code class="inline">delay_seconds</code> or <code class="inline">cron</code> is required. The queue is created on first use if it does not exist. Fields marked required must be sent; everything else has a default.</p>
+  <div class="table-wrap fields"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td><span class="mono">queue</span><br><span class="req">required</span></td><td><span class="mono">string</span></td><td>Queue name, 1 to 64 characters: lowercase letters, digits, hyphens.</td></tr>
+<tr><td><span class="mono">run_at</span></td><td><span class="mono">string, ISO 8601</span></td><td>Absolute due time in UTC. Must be in the future, at most one year ahead.</td></tr>
+<tr><td><span class="mono">delay_seconds</span></td><td><span class="mono">integer</span></td><td>Due time as an offset from now, 0 to 31536000.</td></tr>
+<tr><td><span class="mono">cron</span></td><td><span class="mono">string</span></td><td>Five-field cron expression, for example <span class='mono'>0 9 * * MON</span>. Minimum interval is one minute.</td></tr>
+<tr><td><span class="mono">timezone</span></td><td><span class="mono">string</span></td><td>IANA timezone for cron, default <span class='mono'>UTC</span>. Daylight saving gaps skip the occurrence; overlaps run once.</td></tr>
 <tr><td><span class="mono">payload</span><br><span class="req">required</span></td><td><span class="mono">object</span></td><td>JSON object delivered as the webhook body. Maximum 256 KB serialized.</td></tr>
-<tr><td><span class="mono">max_attempts</span><br><span class="opt">optional</span></td><td><span class="mono">integer</span></td><td>Delivery attempts before the job goes dead, 1 to 25. Default 5.</td></tr>
-<tr><td><span class="mono">group_key</span><br><span class="opt">optional</span></td><td><span class="mono">string</span></td><td>Ordering group inside a FIFO queue. Jobs with the same key run in creation order.</td></tr>
-<tr><td><span class="mono">dedupe_key</span><br><span class="opt">optional</span></td><td><span class="mono">string</span></td><td>If a pending job in the queue already has this key, the create returns that job instead.</td></tr>
+<tr><td><span class="mono">max_attempts</span></td><td><span class="mono">integer</span></td><td>Delivery attempts before the job goes dead, 1 to 25. Default 5.</td></tr>
+<tr><td><span class="mono">group_key</span></td><td><span class="mono">string</span></td><td>Ordering group inside a FIFO queue. Jobs with the same key run in creation order.</td></tr>
+<tr><td><span class="mono">dedupe_key</span></td><td><span class="mono">string</span></td><td>If a pending job in the queue already has this key, the create returns that job instead.</td></tr>
 </tbody></table></div>
   <div class="code" data-tabs>
   <div class="code-head">
@@ -134,42 +132,44 @@
   <pre data-lang-panel="curl"><code data-lang="bash">curl -X POST https://api.tickwork.dev/v2/jobs \
   -H "Authorization: Bearer $TICKWORK_API_KEY" \
   -H "Idempotency-Key: digest-2027-01-05" \
-  -d '{{
+  -d '{
     "queue": "digests",
     "cron": "0 9 * * MON",
     "timezone": "Australia/Sydney",
-    "payload": {{ "kind": "weekly_digest" }},
+    "payload": { "kind": "weekly_digest" },
     "max_attempts": 3
-  }}' </code></pre>
-  <pre data-lang-panel="js" hidden><code data-lang="js">const job = await tickwork.jobs.create({{
+  }' </code></pre>
+  <pre data-lang-panel="js" hidden><code data-lang="js">const job = await tickwork.jobs.create({
   queue: "digests",
   cron: "0 9 * * MON",
   timezone: "Australia/Sydney",
-  payload: {{ kind: "weekly_digest" }},
+  payload: { kind: "weekly_digest" },
   maxAttempts: 3,
   idempotencyKey: "digest-2027-01-05",
-}});</code></pre>
+});</code></pre>
   <pre data-lang-panel="python" hidden><code data-lang="python">job = tickwork.jobs.create(
     queue="digests",
     cron="0 9 * * MON",
     timezone="Australia/Sydney",
-    payload={{"kind": "weekly_digest"}},
+    payload={"kind": "weekly_digest"},
     max_attempts=3,
     idempotency_key="digest-2027-01-05",
 )</code></pre>
 </div>
   <div class="runner">
     <button class="btn" id="run-request" type="button">Send test request</button>
-    <span class="status-line" id="run-status">Runs against a canned response in this page. No network call.</span>
+    <button class="btn ghost" id="run-invalid" type="button">Send invalid request</button>
+    <button class="btn ghost" id="run-reset" type="button" hidden>Reset</button>
+    <span class="status-line" id="run-status" role="status">Runs against a canned response in this page. No network call.</span>
   </div>
   <div class="code" id="run-output" hidden>
-    <div class="code-head"><span class="fname">response</span><button class="copy-btn" aria-label="Copy response">Copy</button></div>
+    <div class="code-head"><span class="fname" id="run-fname"></span><button class="copy-btn" aria-label="Copy response">Copy</button></div>
     <pre><code data-lang="json"></code></pre>
   </div>
   <h3>Response</h3>
   <div class="code">
   <div class="code-head"><span class="fname">201 Created</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
-  <pre><code data-lang="json">{{
+  <pre><code data-lang="json">{
   "id": "job_8f3ka92md71x",
   "queue": "emails",
   "state": "scheduled",
@@ -179,15 +179,15 @@
   "max_attempts": 5,
   "last_error": null,
   "created_at": "2027-01-04T22:14:03Z"
-}}</code></pre>
+}</code></pre>
 </div>
   <p class="small">States: <code class="inline">scheduled</code>, <code class="inline">running</code>, <code class="inline">succeeded</code>, <code class="inline">failed</code> (waiting to retry), <code class="inline">dead</code>, <code class="inline">cancelled</code>.</p>
 
   <h2 id="get-job">Get a job</h2>
-  <div class="endpoint"><span class="method m-get">GET</span><span class="url">/v2/jobs/{{id}}</span></div>
+  <div class="endpoint"><span class="method m-get">GET</span><span class="url">/v2/jobs/{id}</span></div>
   <p>Returns the job in its current state, including the attempt count and the last error your webhook produced. A job id from another account returns <code class="inline">404</code>, the same as a job that never existed.</p>
   <div class="code">
-  <div class="code-head"><span class="fname">shell</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
+  <div class="code-head"><span class="fname"></span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
   <pre><code data-lang="bash">curl https://api.tickwork.dev/v2/jobs/job_8f3ka92md71x \
   -H "Authorization: Bearer $TICKWORK_API_KEY"</code></pre>
 </div>
@@ -195,23 +195,23 @@
   <h2 id="list-jobs">List jobs</h2>
   <div class="endpoint"><span class="method m-get">GET</span><span class="url">/v2/jobs</span></div>
   <p>Lists jobs newest first. Filter with query parameters; combine them freely.</p>
-  <div class="table-wrap"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td><span class="mono">queue</span><br><span class="opt">optional</span></td><td><span class="mono">string</span></td><td>Only jobs in this queue.</td></tr>
-<tr><td><span class="mono">state</span><br><span class="opt">optional</span></td><td><span class="mono">string</span></td><td>One of the six states listed under Create a job.</td></tr>
-<tr><td><span class="mono">created_after</span><br><span class="opt">optional</span></td><td><span class="mono">string, ISO 8601</span></td><td>Only jobs created after this time.</td></tr>
-<tr><td><span class="mono">limit</span><br><span class="opt">optional</span></td><td><span class="mono">integer</span></td><td>Page size, 1 to 100. Default 50.</td></tr>
-<tr><td><span class="mono">cursor</span><br><span class="opt">optional</span></td><td><span class="mono">string</span></td><td>Cursor from a previous response.</td></tr>
+  <div class="table-wrap fields"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td><span class="mono">queue</span></td><td><span class="mono">string</span></td><td>Only jobs in this queue.</td></tr>
+<tr><td><span class="mono">state</span></td><td><span class="mono">string</span></td><td>One of the six states listed under Create a job.</td></tr>
+<tr><td><span class="mono">created_after</span></td><td><span class="mono">string, ISO 8601</span></td><td>Only jobs created after this time.</td></tr>
+<tr><td><span class="mono">limit</span></td><td><span class="mono">integer</span></td><td>Page size, 1 to 100. Default 50.</td></tr>
+<tr><td><span class="mono">cursor</span></td><td><span class="mono">string</span></td><td>Cursor from a previous response.</td></tr>
 </tbody></table></div>
   <div class="code">
-  <div class="code-head"><span class="fname">shell</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
+  <div class="code-head"><span class="fname"></span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
   <pre><code data-lang="bash">curl "https://api.tickwork.dev/v2/jobs?queue=emails&state=dead&limit=20" \
   -H "Authorization: Bearer $TICKWORK_API_KEY"</code></pre>
 </div>
 
   <h2 id="cancel-job">Cancel a job</h2>
-  <div class="endpoint"><span class="method m-delete">DELETE</span><span class="url">/v2/jobs/{{id}}</span></div>
+  <div class="endpoint"><span class="method m-delete">DELETE</span><span class="url">/v2/jobs/{id}</span></div>
   <p>Cancels a job in state <code class="inline">scheduled</code> or <code class="inline">failed</code> and returns it with state <code class="inline">cancelled</code>. Cancelling a running job returns <code class="inline">409</code> with code <code class="inline">job_running</code>: the delivery already in flight will finish, and its result stands. Cancelling a recurring schedule cancels future occurrences and leaves past child jobs untouched.</p>
   <div class="code">
-  <div class="code-head"><span class="fname">shell</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
+  <div class="code-head"><span class="fname"></span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
   <pre><code data-lang="bash">curl -X DELETE https://api.tickwork.dev/v2/jobs/job_8f3ka92md71x \
   -H "Authorization: Bearer $TICKWORK_API_KEY"</code></pre>
 </div>
@@ -219,10 +219,10 @@
   <h2 id="create-queue">Create a queue</h2>
   <div class="endpoint"><span class="method m-post">POST</span><span class="url">/v2/queues</span></div>
   <p>Queues are created implicitly by the first job, but create one explicitly to set concurrency or FIFO ordering before traffic arrives. Creating a queue that already exists returns the existing queue unchanged.</p>
-  <div class="table-wrap"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td><span class="mono">name</span><br><span class="req">required</span></td><td><span class="mono">string</span></td><td>Queue name, same rules as the job queue field.</td></tr>
-<tr><td><span class="mono">concurrency</span><br><span class="opt">optional</span></td><td><span class="mono">integer</span></td><td>Maximum deliveries in flight at once, 1 to 500. Default 10.</td></tr>
-<tr><td><span class="mono">fifo</span><br><span class="opt">optional</span></td><td><span class="mono">boolean</span></td><td>Order jobs by group_key. Default false. Cannot be changed after creation.</td></tr>
-<tr><td><span class="mono">paused</span><br><span class="opt">optional</span></td><td><span class="mono">boolean</span></td><td>Hold all deliveries. Jobs still accept and accumulate. Default false.</td></tr>
+  <div class="table-wrap fields"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td><span class="mono">name</span><br><span class="req">required</span></td><td><span class="mono">string</span></td><td>Queue name, same rules as the job queue field.</td></tr>
+<tr><td><span class="mono">concurrency</span></td><td><span class="mono">integer</span></td><td>Maximum deliveries in flight at once, 1 to 500. Default 10.</td></tr>
+<tr><td><span class="mono">fifo</span></td><td><span class="mono">boolean</span></td><td>Order jobs by group_key. Default false. Cannot be changed after creation.</td></tr>
+<tr><td><span class="mono">paused</span></td><td><span class="mono">boolean</span></td><td>Hold all deliveries. Jobs still accept and accumulate. Default false.</td></tr>
 </tbody></table></div>
   <div class="code" data-tabs>
   <div class="code-head">
@@ -235,12 +235,12 @@
   </div>
   <pre data-lang-panel="curl"><code data-lang="bash">curl -X POST https://api.tickwork.dev/v2/queues \
   -H "Authorization: Bearer $TICKWORK_API_KEY" \
-  -d '{{ "name": "invoices", "concurrency": 4, "fifo": true }}' </code></pre>
-  <pre data-lang-panel="js" hidden><code data-lang="js">const queue = await tickwork.queues.create({{
+  -d '{ "name": "invoices", "concurrency": 4, "fifo": true }' </code></pre>
+  <pre data-lang-panel="js" hidden><code data-lang="js">const queue = await tickwork.queues.create({
   name: "invoices",
   concurrency: 4,
   fifo: true,
-}});</code></pre>
+});</code></pre>
   <pre data-lang-panel="python" hidden><code data-lang="python">queue = tickwork.queues.create(
     name="invoices", concurrency=4, fifo=True
 )</code></pre>
@@ -251,9 +251,9 @@
   <p>Returns every queue with its current depth (jobs waiting), lag in seconds (age of the oldest due job), and running count. Alert on lag, not depth: a deep queue of future jobs is healthy, a lagging queue is not.</p>
   <div class="code">
   <div class="code-head"><span class="fname">200 OK</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
-  <pre><code data-lang="json">{{
+  <pre><code data-lang="json">{
   "data": [
-    {{
+    {
       "name": "emails",
       "concurrency": 10,
       "fifo": false,
@@ -261,28 +261,28 @@
       "depth": 128,
       "running": 6,
       "lag_seconds": 3
-    }}
+    }
   ],
   "next_cursor": null
-}}</code></pre>
+}</code></pre>
 </div>
 
   <h2 id="create-webhook">Register a webhook</h2>
   <div class="endpoint"><span class="method m-post">POST</span><span class="url">/v2/webhooks</span></div>
   <p>One webhook per environment receives every <code class="inline">job.due</code> delivery. The response includes a signing secret, shown once. Rotate it by registering the same URL again; the old secret stays valid for 24 hours so deploys can overlap.</p>
-  <div class="table-wrap"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td><span class="mono">url</span><br><span class="req">required</span></td><td><span class="mono">string</span></td><td>HTTPS endpoint. Must present a valid certificate and answer within 10 seconds.</td></tr>
+  <div class="table-wrap fields"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr><td><span class="mono">url</span><br><span class="req">required</span></td><td><span class="mono">string</span></td><td>HTTPS endpoint. Must present a valid certificate and answer within 10 seconds.</td></tr>
 <tr><td><span class="mono">events</span><br><span class="req">required</span></td><td><span class="mono">array of string</span></td><td>Currently only <span class='mono'>job.due</span>. Unknown events are rejected, not ignored.</td></tr>
-<tr><td><span class="mono">description</span><br><span class="opt">optional</span></td><td><span class="mono">string</span></td><td>Free text shown in the delivery log, up to 120 characters.</td></tr>
+<tr><td><span class="mono">description</span></td><td><span class="mono">string</span></td><td>Free text shown in the delivery log, up to 120 characters.</td></tr>
 </tbody></table></div>
   <div class="code">
   <div class="code-head"><span class="fname">201 Created, secret shown once</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
-  <pre><code data-lang="json">{{
+  <pre><code data-lang="json">{
   "id": "wh_51kd82mxa09q",
   "url": "https://api.example.com/hooks/tickwork",
   "events": ["job.due"],
   "secret": "whsec_sample_do_not_use_7f3ka92md71x8f3k",
   "created_at": "2027-01-04T22:10:11Z"
-}}</code></pre>
+}</code></pre>
 </div>
 
   <h2 id="list-deliveries">List deliveries</h2>
@@ -290,46 +290,46 @@
   <p>One record per attempt: job id, attempt number, response status, duration and the first 512 bytes of your response body. Filter by <code class="inline">job_id</code> to reconstruct a single job, or by <code class="inline">status</code> to find every 5xx in a window.</p>
   <div class="code">
   <div class="code-head"><span class="fname">200 OK</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
-  <pre><code data-lang="json">{{
+  <pre><code data-lang="json">{
   "data": [
-    {{
+    {
       "id": "dlv_77qx2mka81pd",
       "job_id": "job_8f3ka92md71x",
       "attempt": 2,
       "status": 200,
       "duration_ms": 184,
       "delivered_at": "2027-01-05T09:00:31Z"
-    }}
+    }
   ],
   "next_cursor": null
-}}</code></pre>
+}</code></pre>
 </div>
 
   <h2 id="errors">Errors</h2>
   <p>Errors use one envelope everywhere. The <code class="inline">code</code> is stable and safe to branch on; the <code class="inline">message</code> is for humans and may change wording.</p>
   <div class="code">
   <div class="code-head"><span class="fname">422 Unprocessable Entity</span><button class="copy-btn" aria-label="Copy code to clipboard">Copy</button></div>
-  <pre><code data-lang="json">{{
-  "error": {{
+  <pre><code data-lang="json">{
+  "error": {
     "code": "validation_failed",
     "message": "run_at must be in the future.",
     "field": "run_at",
     "request_id": "req_01J9ZK4M8Q2W7X"
-  }}
-}}</code></pre>
+  }
+}</code></pre>
 </div>
-  <div class="table-wrap"><table>
+  <div class="table-wrap errors"><table>
     <thead><tr><th scope="col">Status</th><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">Retry?</th></tr></thead>
     <tbody>
-      <tr><td class="num">400</td><td><span class="mono">bad_request</span></td><td>Body is not valid JSON, or a field has the wrong type.</td><td>No</td></tr>
-      <tr><td class="num">401</td><td><span class="mono">unauthorized</span></td><td>Missing, malformed or revoked API key.</td><td>No</td></tr>
-      <tr><td class="num">404</td><td><span class="mono">not_found</span></td><td>No such job, queue or webhook on this account.</td><td>No</td></tr>
-      <tr><td class="num">409</td><td><span class="mono">job_running</span></td><td>Tried to cancel or replay a job mid-delivery.</td><td>Later</td></tr>
-      <tr><td class="num">409</td><td><span class="mono">idempotency_conflict</span></td><td>Key reused with a different body.</td><td>No</td></tr>
-      <tr><td class="num">413</td><td><span class="mono">payload_too_large</span></td><td>Payload over 256 KB. Store the blob elsewhere, send a reference.</td><td>No</td></tr>
-      <tr><td class="num">422</td><td><span class="mono">validation_failed</span></td><td>A field failed a rule. The envelope names the field.</td><td>No</td></tr>
-      <tr><td class="num">429</td><td><span class="mono">rate_limited</span></td><td>Over quota. Honour the Retry-After header.</td><td>Yes, after delay</td></tr>
-      <tr><td class="num">500</td><td><span class="mono">internal</span></td><td>Our fault. Quote the request_id when you write in.</td><td>Yes, with backoff</td></tr>
+      <tr id="error-400"><td class="num">400</td><td><span class="mono">bad_request</span></td><td>Body is not valid JSON, or a field has the wrong type.</td><td>No</td></tr>
+      <tr id="error-401"><td class="num">401</td><td><span class="mono">unauthorized</span></td><td>Missing, malformed or revoked API key.</td><td>No</td></tr>
+      <tr id="error-404"><td class="num">404</td><td><span class="mono">not_found</span></td><td>No such job, queue or webhook on this account.</td><td>No</td></tr>
+      <tr id="error-409"><td class="num">409</td><td><span class="mono">job_running</span></td><td>Tried to cancel or replay a job mid-delivery.</td><td>Later</td></tr>
+      <tr id="error-409-idempotency"><td class="num">409</td><td><span class="mono">idempotency_conflict</span></td><td>Key reused with a different body.</td><td>No</td></tr>
+      <tr id="error-413"><td class="num">413</td><td><span class="mono">payload_too_large</span></td><td>Payload over 256 KB. Store the blob elsewhere, send a reference.</td><td>No</td></tr>
+      <tr id="error-422"><td class="num">422</td><td><span class="mono">validation_failed</span></td><td>A field failed a rule. The envelope names the field.</td><td>No</td></tr>
+      <tr id="error-429"><td class="num">429</td><td><span class="mono">rate_limited</span></td><td>Over quota. Honour the Retry-After header.</td><td>Yes, after delay</td></tr>
+      <tr id="error-500"><td class="num">500</td><td><span class="mono">internal</span></td><td>Our fault. Quote the request_id when you write in.</td><td>Yes, with backoff</td></tr>
     </tbody>
   </table></div>
 
@@ -370,12 +370,14 @@
 <dialog class="search" id="search-dialog" aria-label="Search documentation">
   <div class="search-box">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input type="search" placeholder="Search docs, endpoints, errors" aria-label="Search documentation" role="combobox" aria-expanded="false" aria-controls="search-results" autocomplete="off">
+    <input type="search" placeholder="Search docs, fields, errors" aria-label="Search documentation" role="combobox" aria-expanded="false" aria-controls="search-results" aria-activedescendant="" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="search-clear" type="button" aria-label="Clear search" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <kbd>esc</kbd>
   </div>
-  <ul class="search-results" id="search-results"></ul>
-  <p class="search-empty" hidden>No matches. Try an endpoint, a field name, or an error code.</p>
-  <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>ctrl</kbd>+<kbd>K</kbd> or <kbd>/</kbd> anywhere</span></div>
+  <ul class="search-results" id="search-results" role="listbox" aria-label="Search results"></ul>
+  <p class="search-empty" hidden>No matches. Try <button type="button" class="try-term" data-term="422">422</button>, <button type="button" class="try-term" data-term="run_at">run_at</button> or <button type="button" class="try-term" data-term="webhook signature">webhook signature</button>.</p>
+  <p class="sr-only" role="status" aria-live="polite" id="search-live"></p>
+  <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd data-kbd-search>ctrl K</kbd> or <kbd>/</kbd> anywhere</span><span><kbd>?</kbd> shortcuts</span></div>
 </dialog>
 
 <script src="js/app.js"></script>

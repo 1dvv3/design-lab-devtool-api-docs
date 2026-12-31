@@ -22,13 +22,13 @@ colors:
   dark-muted: "#a6a6a0"
   dark-hairline: "#26272d"
 typography:
-  display: { family: "Inter Tight", weight: 300, size: "clamp(3rem, 7vw, 5.5rem)", lineHeight: 1.0, tracking: "-0.035em" }
-  h1: { family: "Inter Tight", weight: 400, size: "clamp(2.25rem, 4.5vw, 3.25rem)", lineHeight: 1.05, tracking: "-0.03em" }
-  h2: { family: "Inter Tight", weight: 500, size: "1.5rem", lineHeight: 1.2, tracking: "-0.02em" }
-  h3: { family: "Inter Tight", weight: 600, size: "1.0625rem", lineHeight: 1.35 }
-  body: { family: "Inter Tight", weight: 400, size: "1rem", lineHeight: 1.6 }
+  display: { family: "Inter Tight", weight: 300, size: "clamp(2.9rem, 5.6vw, 5rem)", lineHeight: 0.98, tracking: "-0.04em" }
+  h1: { family: "Inter Tight", weight: 400, size: "clamp(2.5rem, 4.5vw, 3.5rem)", lineHeight: 1.02, tracking: "-0.035em" }
+  h2: { family: "Inter Tight", weight: 500, size: "1.625rem", lineHeight: 1.2, tracking: "-0.025em" }
+  h3: { family: "Inter Tight", weight: 600, size: "1.125rem", lineHeight: 1.35 }
+  body: { family: "Inter Tight", weight: 400, size: "1rem", lineHeight: 1.65 }
   small: { family: "Inter Tight", weight: 400, size: "0.875rem", lineHeight: 1.55 }
-  code: { family: "IBM Plex Mono", weight: 400, size: "0.8125rem", lineHeight: 1.65 }
+  code: { family: "IBM Plex Mono", weight: 400, size: "0.84375rem", lineHeight: 1.7 }
 rounded: { code: "8px", control: "6px", pill: "999px" }
 spacing: [4, 8, 12, 16, 24, 32, 48, 64, 96]
 components:
@@ -66,11 +66,15 @@ as they grow. Body measure caps at 68ch. Tabular numerals in tables and
 status figures.
 
 ## Layout
-Three columns on wide screens: docs nav (15rem), reading column (max 46rem),
-on-this-page rail (12.5rem) with scroll-spy. Below 1100px the rail drops.
-Below 820px the nav becomes a drawer behind a menu button. Whitespace comes
-from gaps and hairlines, not cards: index entries are hairline rows, not
-boxes. One radius geometry throughout, stated above.
+Three columns on wide screens: docs nav (15rem), reading column, on-this-page
+rail (13rem) with scroll-spy. Prose caps at a 46rem measure; code, tables,
+index rows and components share one wider 52rem edge, left-aligned with the
+prose, so wide things are wide on purpose. Below 1180px the rail drops.
+Below 820px the nav becomes a drawer behind a menu button and the topbar
+collapses to one 56px row (burger, brand, search icon, short version select,
+theme icon). Whitespace comes from gaps and hairlines, not cards: index
+entries and the pager are hairline rows, not boxes. One radius geometry
+throughout, stated above.
 
 ## Elevation and depth
 Hairlines and a surface ladder. No shadows except the search dialog.
@@ -80,8 +84,9 @@ Hairlines and a surface ladder. No shadows except the search dialog.
 dot label.
 
 ## Components
-Rolling-clone nav links (label duplicated in a clipped box, rolls on hover,
-gated to hover-capable pointers). Code blocks with language tabs (curl,
+Topnav links with a 1px underline sweep on hover/current; labels stay
+readable at all times. No version pill next to the wordmark: the version
+select is the one version signal. Code blocks with language tabs (curl,
 JavaScript, Python), copy button with a width-locked Copied state, and
 hand-rolled syntax highlighting. Search dialog on Cmd/Ctrl+K or slash, with
 arrow-key navigation. Version switcher (v2 current, v1 legacy) that swaps
@@ -96,17 +101,23 @@ kicker labels above headings, emoji icons, arrows after every link, bounce
 easing, smooth-scroll hijacking (docs keep native scroll and anchors).
 
 ## Responsive behavior
-Tested widths 320, 390, 768, 1024, 1440. Tables scroll inside their own
-wrapper. Code blocks scroll horizontally, never the page. Touch targets are
-at least 44px in the drawer and topbar controls.
+Tested widths 320, 390, 768, 1024, 1440. Below 640px tables restack into
+rows (field + type, then description; incidents keep duration visible) —
+they never squeeze or scroll sideways. Code blocks scroll horizontally,
+never the page. Drawer rows and mobile topbar controls are at least 44px.
+The closed drawer paints no shadow.
 
 ## Motion
 Two easings: house cubic-bezier(.25,.74,.22,.99) for theme cross-fades and
-nav rolls, expo cubic-bezier(.16,1,.3,1) for the search dialog and drawer.
-Product pace: 120 to 220ms for state changes. Transform and opacity only.
-Reduced motion removes rolls and slides, and keeps colour feedback.
+underline sweeps, expo cubic-bezier(.16,1,.3,1) for the search dialog and
+drawer. Product pace: 120 to 220ms for state changes. Transform and opacity
+only. The delivery diagram's retry dash drifts at 6s; reduced motion stops
+it and every slide, and keeps colour feedback.
 
 ## Known gaps
 Search index is hand-maintained in js/app.js. The mock request runner on the
 reference page returns canned responses; it does not call a network. Status
-history bars are generated from a fixed fictional dataset.
+history bars are generated from a fixed fictional dataset, with degraded and
+outage days also encoded by bar height so state never relies on colour alone.
+Syntax comment colour is #8a8d96 (5.69:1 on the light code background,
+5.60:1 on dark); all syntax colours pass 4.5:1 in both modes.

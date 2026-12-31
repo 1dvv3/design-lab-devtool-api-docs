@@ -26,23 +26,34 @@ persist in `localStorage`.
 
 ## Interactions
 
-- Client-side search over a hand-maintained index: `Ctrl/Cmd+K` or `/`,
-  arrow keys, Enter to open, ranked by title then keyword match.
+- Client-side search over a 95-entry structured index (pages, endpoints,
+  fields, headers, error codes, concepts, releases): `Ctrl/Cmd+K` or `/`,
+  fuzzy ranking, grouped results with snippets and match highlighting,
+  recents, wrap-around arrow keys, combobox ARIA. A sheet on mobile.
 - Code tabs (curl / JavaScript / Python) synced across the page and persisted,
-  with arrow-key tab navigation.
-- Copy buttons with clipboard API plus textarea fallback and Copied feedback.
+  sliding indicator, arrow/Home/End tab navigation.
+- Copy buttons with clipboard API plus textarea fallback, check morph and
+  an aria-live announcement. Key lines carry a subtle wash.
 - Version switcher (v2 current / v1 legacy) that swaps real content: field
   names, request examples, feature availability notes.
-- Anchor links on headings, scroll-spy on-this-page rail, mobile docs drawer.
-- Hand-rolled syntax highlighting, no library.
-- Mock "Send test request" on the reference page returns a canned 201.
-- Status uptime bars generated from a fixed fictional dataset.
+- Heading anchors copy the deep link; arrival flashes the target. Scroll-spy
+  rail with a gliding indicator that never goes blank mid-page.
+- Mobile drawer: 44px rows, drag-to-close with flick and rubber-band,
+  focus trap, burger morphs to a close icon. One-row 56px mobile topbar.
+- Hand-rolled syntax highlighting, no library; URLs are never comment-dimmed.
+- Mock runner on the reference page returns canned 201 and 422 responses
+  with a reset; no request leaves the page.
+- Status bars and percentages come from one fixed fictional dataset, so they
+  cannot contradict each other; degraded/outage also encoded by bar height,
+  with date tooltips and keyboard day navigation.
+- Keyboard: `?` shortcuts dialog, `[`/`]` previous/next page, `g` chords.
+- Quickstart steps can be ticked off; progress persists.
 
 ## Techniques borrowed (playbook)
 
 - Signature: degirum monochrome restraint. No shader hero; typography, spec
   rows and code samples do the work, colour lives in data only.
-- Rolling-clone nav links, hairline spec tables, named easing tokens
+- Underline-sweep nav links, hairline spec tables, named easing tokens
   (`--ease-house`, `--ease-expo`), product-pace motion, native scroll for docs.
 - Anti-slop rules: no card grids, no stat strips, no gradient text, no glow,
   no kicker labels, no banned hype copy, no em dashes.
