@@ -225,7 +225,7 @@ td.num{font-variant-numeric:tabular-nums;text-align:right;font-family:var(--mono
 .steps>li::before{content:counter(step);position:absolute;left:0;top:0;width:36px;height:36px;border:1px solid var(--hairline-strong);border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.9rem;font-variant-numeric:tabular-nums;background:var(--canvas)}
 .steps>li:not(:last-child)::after{content:"";position:absolute;left:18px;top:42px;bottom:4px;width:1px;background:var(--hairline)}
 .steps h3{margin-top:4px;font-size:1.25rem}
-.steps .code{width:calc(100% + 56px);max-width:none}
+.steps .code{width:calc(100% + 56px);max-width:none;margin-left:-56px;z-index:1}
 
 /* changelog (C) */
 .release{border-top:var(--border-w) solid var(--hairline);padding:36px 0;max-width:var(--measure)}
@@ -318,7 +318,7 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
   .index-rows.plain a{grid-template-columns:1fr auto;grid-template-areas:"p go" "d d"}
   .index-rows.plain .desc{margin-left:0}
   .steps>li{padding-left:48px}
-  .steps .code{width:calc(100% + 48px)}
+  .steps .code{width:calc(100% + 48px);margin-left:-48px}
   .steps>li::after{left:18px}
   footer{padding:24px 20px 36px}
 }
@@ -386,6 +386,8 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
 .search-results li.sel a{background:var(--surface-2)}
 .search-selbar{position:absolute;left:8px;top:0;width:2px;background:var(--accent);opacity:0;pointer-events:none;transition:transform .14s var(--ease-expo),height .14s var(--ease-expo);z-index:1}
 .search-results mark{background:var(--mark-wash);color:inherit;border-radius:2px;padding:0 1px}
+.search-box strong{margin-right:auto}
+.search-close{background:none;border:0;padding:0;cursor:pointer;flex:none;display:grid;place-items:center;min-width:32px;min-height:32px}
 .search-clear{background:none;border:0;color:var(--ink-muted);width:32px;height:32px;display:grid;place-items:center;cursor:pointer;border-radius:50%;flex:none}
 .search-clear:hover{color:var(--ink);background:var(--surface)}
 .search-clear[hidden]{display:none}

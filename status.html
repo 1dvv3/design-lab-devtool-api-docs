@@ -6,7 +6,7 @@
 <title>Status · tickwork docs</title>
 <meta name="description" content="tickwork status: component uptime for the last 90 days and recent incidents.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script>try{var r=document.documentElement;r.dataset.mode=localStorage.getItem("tw-mode")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.version=localStorage.getItem("tw-version")||"v2";}catch(e){}</script>
+<script>try{var r=document.documentElement;var m=localStorage.getItem("tw-mode"),v=localStorage.getItem("tw-version");r.dataset.mode=(m==="dark"||m==="light")?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.version=(v==="v1"||v==="v2")?v:"v2";}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&amp;family=Inter+Tight:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
@@ -77,38 +77,42 @@
   <h1>Status</h1>
   <div class="status-hero"><span class="dot warn" aria-hidden="true"></span><p class="lede" style="margin:0">Mostly operational. Webhook delivery is degraded in one region; jobs are queuing safely and will deliver late, not never.</p></div>
   <p class="small">Sample data for a fictional service, last updated 30 December 2026, 23:04 AEDT. Bars show one day each, oldest on the left. Each bar is one day; focus a strip and use the arrow keys, or tap a bar, for its date and state.</p>
+  <div class="callout warn v1only" role="note">
+    <span class="tag">You are reading v1.</span>
+    <p>Status is shared across versions: the components below serve v1 and v2 alike. Version 1 stops accepting new jobs on 1 June 2027. Switch back to v2 in the top bar.</p>
+  </div>
 
   <h2 id="components">Components</h2>
   
   <section class="component">
     <div class="component-head"><h3>API</h3><span class="state ">Operational</span></div>
     <div class="uptime" data-uptime="api"></div>
-    <p class="uptime-summary small"></p>
-    <div class="uptime-meta"><span>90 days ago</span><span data-uptime-pct>99.98% uptime</span><span>today</span></div>
+    <p class="uptime-summary small">87 operational · 2 degraded · 1 outage in the last 90 days</p>
+    <div class="uptime-meta"><span>90 days ago</span><span data-uptime-pct>99.93% uptime</span><span>today</span></div>
     <p class="small" style="margin-top:10px">Job creation, listing and cancellation. Median create latency 84 ms over the last 24 hours.</p>
   </section>
   
   <section class="component">
     <div class="component-head"><h3>Scheduler</h3><span class="state ">Operational</span></div>
     <div class="uptime" data-uptime="scheduler"></div>
-    <p class="uptime-summary small"></p>
-    <div class="uptime-meta"><span>90 days ago</span><span data-uptime-pct>99.99% uptime</span><span>today</span></div>
+    <p class="uptime-summary small">88 operational · 1 degraded · 1 outage in the last 90 days</p>
+    <div class="uptime-meta"><span>90 days ago</span><span data-uptime-pct>99.94% uptime</span><span>today</span></div>
     <p class="small" style="margin-top:10px">Watches due times and promotes jobs to their queues. No missed promotions in 90 days.</p>
   </section>
   
   <section class="component">
     <div class="component-head"><h3>Webhook delivery</h3><span class="state warn">Degraded</span></div>
     <div class="uptime" data-uptime="webhook"></div>
-    <p class="uptime-summary small"></p>
-    <div class="uptime-meta"><span>90 days ago</span><span data-uptime-pct>99.71% uptime</span><span>today</span></div>
+    <p class="uptime-summary small">85 operational · 4 degraded · 1 outage in the last 90 days</p>
+    <div class="uptime-meta"><span>90 days ago</span><span data-uptime-pct>99.91% uptime</span><span>today</span></div>
     <p class="small" style="margin-top:10px">One delivery region is retrying through a congested egress path. Median delivery delay is 41 seconds against a normal 2. Jobs keep their attempt budget: delays caused by tickwork do not consume attempts.</p>
   </section>
   
   <section class="component">
     <div class="component-head"><h3>Dashboard and delivery log</h3><span class="state ">Operational</span></div>
     <div class="uptime" data-uptime="dashboard"></div>
-    <p class="uptime-summary small"></p>
-    <div class="uptime-meta"><span>90 days ago</span><span data-uptime-pct>99.95% uptime</span><span>today</span></div>
+    <p class="uptime-summary small">88 operational · 2 degraded in the last 90 days</p>
+    <div class="uptime-meta"><span>90 days ago</span><span data-uptime-pct>99.98% uptime</span><span>today</span></div>
     <p class="small" style="margin-top:10px">Read-only views over jobs and attempts. Log search indexes within about a minute of each attempt.</p>
   </section>
 
@@ -156,7 +160,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input type="search" placeholder="Search docs, fields, errors" aria-label="Search documentation" role="combobox" aria-expanded="false" aria-controls="search-results" aria-activedescendant="" autocomplete="off" autocapitalize="off" spellcheck="false">
     <button class="search-clear" type="button" aria-label="Clear search" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    <kbd>esc</kbd>
+    <button class="search-close" type="button" aria-label="Close search"><kbd>esc</kbd></button>
   </div>
   <ul class="search-results" id="search-results" role="listbox" aria-label="Search results"></ul>
   <p class="search-empty" hidden>No matches. Try <button type="button" class="try-term" data-term="422">422</button>, <button type="button" class="try-term" data-term="run_at">run_at</button> or <button type="button" class="try-term" data-term="webhook signature">webhook signature</button>.</p>

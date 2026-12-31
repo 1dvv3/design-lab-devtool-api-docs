@@ -15,9 +15,13 @@
   }
 
   /* ---------- preferences + chrome ---------- */
-  var mode = store("tw-mode") || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  var version = store("tw-version") || "v2";
-  var lang = store("tw-lang") || "curl";
+  var mode = store("tw-mode");
+  if (mode !== "dark" && mode !== "light")
+    mode = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  var version = store("tw-version");
+  if (version !== "v1" && version !== "v2") version = "v2";
+  var lang = store("tw-lang");
+  if (["curl", "js", "python"].indexOf(lang) < 0) lang = "curl";
   root.dataset.mode = mode;
   root.dataset.version = version;
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
@@ -333,7 +337,8 @@
   }
   function flashHashTarget() {
     if (!location.hash) return;
-    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var el = null;
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { el = null; }
     if (el) setTimeout(function () { flashHeading(el); }, 350);
   }
   window.addEventListener("hashchange", flashHashTarget);
@@ -485,7 +490,7 @@
   var HEADERS = [
     ["Authorization","authentication","Bearer API key on every request"],
     ["Idempotency-Key","idempotency","Makes job and queue creation safe to retry"],
-    ["Tickwork-Signature","webhook","HMAC-SHA256 of the raw body, hex encoded","quickstart.html"],
+    ["Tickwork-Signature","webhook","HMAC-SHA256 of the raw body, hex encoded","quickstart.html","webhook signature verify hmac"],
     ["Tickwork-Job-Id","webhook","Job id on every delivery; use it as an idempotency key","quickstart.html"],
     ["Tickwork-Attempt","webhook","Attempt number on every delivery","quickstart.html"],
     ["RateLimit-Limit","rate-limits","Requests allowed per minute"],
@@ -494,7 +499,7 @@
     ["Retry-After","rate-limits","Seconds to wait after a 429"]
   ];
   HEADERS.forEach(function (h) {
-    INDEX.push([h[0], h[3] || "reference.html", h[1], "Reference", h[2], "header " + h[0].replace(/-/g, " ")]);
+    INDEX.push([h[0], h[3] || "reference.html", h[1], "Reference", h[2], "header " + h[0].replace(/-/g, " ") + (h[4] ? " " + h[4] : "")]);
   });
   var ERRORS = [
     ["400 bad_request","error-400","Body is not valid JSON, or a field has the wrong type"],
@@ -588,16 +593,26 @@
     }
     function saveRecent(entry) {
       var href = hrefOf(entry);
-      var listR = recents().filter(function (h) { return h !== href; });
-      listR.unshift(href);
+      var listR = recents().filter(function (r) {
+        return (typeof r === "string" ? r : r.h) !== href || (typeof r !== "string" && r.t !== entry[0]);
+      });
+      listR.unshift({ h: href, t: entry[0] });
       store("tw-recents", JSON.stringify(listR.slice(0, 5)));
     }
     function markTitle(title, query) {
-      var term = query.trim().split(/\s+/)[0];
-      if (!term) return escapeHtml(title);
-      var i = title.toLowerCase().indexOf(term.toLowerCase());
-      if (i < 0) return escapeHtml(title);
-      return escapeHtml(title.slice(0, i)) + "<mark>" + escapeHtml(title.slice(i, i + term.length)) + "</mark>" + escapeHtml(title.slice(i + term.length));
+      var terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+        .sort(function (a, b) { return b.length - a.length; });
+      if (!terms.length) return escapeHtml(title);
+      var lower = title.toLowerCase(), out = "", i = 0;
+      while (i < title.length) {
+        var hit = null;
+        for (var k = 0; k < terms.length; k++) {
+          if (lower.indexOf(terms[k], i) === i) { hit = terms[k]; break; }
+        }
+        if (hit) { out += "<mark>" + escapeHtml(title.slice(i, i + hit.length)) + "</mark>"; i += hit.length; }
+        else { out += escapeHtml(title[i]); i++; }
+      }
+      return out;
     }
     function render() {
       var q = input.value.trim();
@@ -607,8 +622,12 @@
       flat = [];
       var groups = []; /* [{name, items:[{entry, term?}]}] */
       if (!q) {
-        var rec = recents().map(function (href) {
-          return INDEX.filter(function (e) { return hrefOf(e) === href; })[0];
+        var rec = recents().map(function (r) {
+          var href = typeof r === "string" ? r : r.h;
+          var title = typeof r === "string" ? null : r.t;
+          return INDEX.filter(function (e) {
+            return hrefOf(e) === href && (!title || e[0] === title);
+          })[0];
         }).filter(Boolean);
         if (rec.length) groups.push({ name: "Recent", items: rec.map(function (e) { return { entry: e }; }) });
         groups.push({ name: "Try searching", items: ["422", "run_at", "webhook signature", "cron", "dead letter"].map(function (t) {
@@ -717,6 +736,8 @@
     document.querySelectorAll("[data-open-search]").forEach(function (btn) {
       btn.addEventListener("click", function () { open(btn); });
     });
+    var closeBtn = dialog.querySelector(".search-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeDialog);
     input.addEventListener("input", function () { selected = 0; render(); });
     clearBtn.addEventListener("click", function () {
       input.value = ""; selected = 0; render(); input.focus();
@@ -747,11 +768,14 @@
       else if (e.key === "Enter") { e.preventDefault(); choose(flat[selected]); }
     });
     dialog.addEventListener("cancel", function (e) { e.preventDefault(); closeDialog(); });
+    dialog.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); closeDialog(); } });
     dialog.addEventListener("click", function (e) {
       var rect = dialog.getBoundingClientRect();
       if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) closeDialog();
     });
     window.TickworkSearch.open = open;
+    window.TickworkSearch.close = closeDialog;
+    window.TickworkSearch.isOpen = function () { return dialog.open; };
   }
 
   /* ---------- status strip: one dataset, computed %, tooltip, keyboard ---------- */
@@ -940,7 +964,7 @@
         shortcuts.setAttribute("aria-label", "Keyboard shortcuts");
         var mod = isMac ? "⌘K" : "Ctrl K";
         shortcuts.innerHTML =
-          '<div class="search-box"><strong>Keyboard shortcuts</strong><kbd>esc</kbd></div>' +
+          '<div class="search-box"><strong>Keyboard shortcuts</strong><button class="search-close" type="button" aria-label="Close shortcuts"><kbd>esc</kbd></button></div>' +
           '<ul class="shortcut-list">' +
           "<li><span>Search</span><span><kbd>" + mod + "</kbd> or <kbd>/</kbd></span></li>" +
           "<li><span>Previous / next page</span><span><kbd>[</kbd> <kbd>]</kbd></span></li>" +
@@ -948,6 +972,8 @@
           "<li><span>This dialog</span><span><kbd>?</kbd></span></li>" +
           "</ul>";
         document.body.appendChild(shortcuts);
+        shortcuts.querySelector(".search-close").addEventListener("click", function () { shortcuts.close(); });
+        shortcuts.addEventListener("keydown", function (e) { if (e.key === "Escape") shortcuts.close(); });
         shortcuts.addEventListener("click", function (e) {
           var rect = shortcuts.getBoundingClientRect();
           if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) shortcuts.close();
@@ -961,7 +987,8 @@
       var typing = el && (/INPUT|TEXTAREA|SELECT/.test(el.tagName) || el.isContentEditable);
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        if (window.TickworkSearch.open) window.TickworkSearch.open(el);
+        if (window.TickworkSearch.isOpen && window.TickworkSearch.isOpen()) window.TickworkSearch.close();
+        else if (window.TickworkSearch.open) window.TickworkSearch.open(el);
         return;
       }
       if (typing || e.metaKey || e.ctrlKey || e.altKey) return;

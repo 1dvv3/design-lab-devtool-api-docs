@@ -6,7 +6,7 @@
 <title>Page not found · tickwork docs</title>
 <meta name="description" content="That tickwork docs page does not exist.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script>try{var r=document.documentElement;r.dataset.mode=localStorage.getItem("tw-mode")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.version=localStorage.getItem("tw-version")||"v2";}catch(e){}</script>
+<script>try{var r=document.documentElement;var m=localStorage.getItem("tw-mode"),v=localStorage.getItem("tw-version");r.dataset.mode=(m==="dark"||m==="light")?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.version=(v==="v1"||v==="v2")?v:"v2";}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&amp;family=Inter+Tight:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
@@ -111,7 +111,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input type="search" placeholder="Search docs, fields, errors" aria-label="Search documentation" role="combobox" aria-expanded="false" aria-controls="search-results" aria-activedescendant="" autocomplete="off" autocapitalize="off" spellcheck="false">
     <button class="search-clear" type="button" aria-label="Clear search" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    <kbd>esc</kbd>
+    <button class="search-close" type="button" aria-label="Close search"><kbd>esc</kbd></button>
   </div>
   <ul class="search-results" id="search-results" role="listbox" aria-label="Search results"></ul>
   <p class="search-empty" hidden>No matches. Try <button type="button" class="try-term" data-term="422">422</button>, <button type="button" class="try-term" data-term="run_at">run_at</button> or <button type="button" class="try-term" data-term="webhook signature">webhook signature</button>.</p>
